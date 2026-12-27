@@ -1,0 +1,134 @@
+{
+ "id": "611cc551fc2353e144b63c80d35fa83e",
+ "kind": "email",
+ "name": "sample-3780.eml",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": {
+  "from_name": "Prime US e-Center",
+  "from_address": "donot_reply-edeliverymessg_infodailymailbox1090701@picofun.com",
+  "from": "Prime US e-Center <donot_reply-edeliverymessg_infodailymailbox1090701@picofun.com>",
+  "to": "orderlastmessagecenternew@hotmail.com",
+  "subject": "Re: [Payment Decline] Notifications about issues your transaction, Please Read attached for more information (PDF). [ID-84871-0892] on Sun, December 17, 2023 5:41 AM Ref#[#384871]",
+  "date": "Sun, 17 Dec 2023 05:41:35 -0800",
+  "message_id": "<d078dfd9-712d-4f32-8a55-a6849812603c@RWN-EXCHPW101.whsnv.net>",
+  "reply_to": [],
+  "return_path": "donot_reply-edeliverymessg_infodailymailbox1090701@picofun.com",
+  "sender_ip": "209.85.167.195",
+  "received": [
+   "from RO2P215MB2499.LAMP215.PROD.OUTLOOK.COM (2603:10d6:10:113::13) by CPWP215MB2144.LAMP215.PROD.OUTLOOK.COM with HTTPS; Sun, 17 Dec 2023 13:41:39 +0000",
+   "from DS7PR03CA0340.namprd03.prod.outlook.com (2603:10b6:8:55::21) by RO2P215MB2499.LAMP215.PROD.OUTLOOK.COM (2603:10d6:10:113::13) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7091.37; Sun, 17 Dec 2023 13:41:38 +0000",
+   "from DM6NAM10FT114.eop-nam10.prod.protection.outlook.com (2603:10b6:8:55:cafe::e3) by DS7PR03CA0340.outlook.office365.com (2603:10b6:8:55::21) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7091.36 via Frontend Transport; Sun, 17 Dec 2023 13:41:37 +0000",
+   "from mail-oi1-f195.google.com (209.85.167.195) by DM6NAM10FT114.mail.protection.outlook.com (10.13.153.209) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7113.16 via Frontend Transport; Sun, 17 Dec 2023 13:41:37 +0000",
+   "by mail-oi1-f195.google.com with SMTP id 5614622812f47-3b9efed2e6fso1884413b6e.0 for <math.kichuu@hotmail.com>; Sun, 17 Dec 2023 05:41:37 -0800 (PST)",
+   "from [245.6.41.19] (183.78.101.34.bc.googleusercontent.com. [34.101.78.183]) by smtp.gmail.com with ESMTPSA id 3-20020a630c43000000b005bdbe9a597fsm15874088pgm.57.2023.12.17.05.41.19 (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Sun, 17 Dec 2023 05:41:35 -0800 (PST)"
+  ],
+  "auth": {
+   "spf": {
+    "result": "fail",
+    "detail": "(sender IP is 209.85.167.195) smtp.mailfrom=picofun.com",
+    "state": "fail"
+   },
+   "dkim": {
+    "result": "pass",
+    "detail": "(signature was verified) header.d=picofun-com.20230601.gappssmtp.com",
+    "state": "pass"
+   },
+   "dmarc": {
+    "result": "none",
+    "detail": "action=none header.from=picofun.com",
+    "state": "none"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": false,
+  "size": 245364,
+  "preview": ""
+ },
+ "urls": [],
+ "attachments": [
+  {
+   "name": "NeedInformation#Case-785-534539-54635.pdf",
+   "type": "application/octet-stream",
+   "size": 172008,
+   "inline_image": false,
+   "findings": [],
+   "md5": "b63d313dd853f6b046486722452bb261",
+   "sha1": "618235bbffa0aa09f3c7690624f7f0483e19c21f",
+   "sha256": "5bb9a611b63391cae877c89402e1cbb1e5c4215a8ec1ff0052283adb6d39393b",
+   "score": 0.0,
+   "status": "clean"
+  }
+ ],
+ "hashes": {
+  "md5": "b0ac3c1cf32c83027e9255ef184db079",
+  "sha1": "e052af9b520a48b0dcc5b6facfb20bad6229cb32",
+  "sha256": "256925199afeab40d9cbdf11ebe14b86ace2928f9f8e5fe51e463ecde990528a"
+ },
+ "score": 0.559,
+ "heuristic_score": 0.559,
+ "verdict": "Suspicious",
+ "confidence": 55.9,
+ "findings": [
+  {
+   "weight": 0.3,
+   "category": "Authentication",
+   "message": "SPF failed (fail)"
+  },
+  {
+   "weight": 0.3,
+   "category": "Content",
+   "message": "Pressure or threat: “payment decline] notifications about issue”"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "DMARC gave no valid result (none)"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Nothing to check",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Nothing to check",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-3780.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-3780.eml"
+ }
+}

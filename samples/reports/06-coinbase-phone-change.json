@@ -1,0 +1,160 @@
+{
+ "id": "93cc949609fd06398655547abe1057d7",
+ "kind": "email",
+ "name": "sample-13926.eml",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": {
+  "from_name": "Сoіnbasе Customer Assistance",
+  "from_address": "bm@alnakhbalawali.ly",
+  "from": "Сoіnbasе Customer Assistance <bm@alnakhbalawali.ly>",
+  "to": "You",
+  "subject": "Security Notice: Phone Number Change Detected on Your Account",
+  "date": "Tue, 10 Nov 2026 20:14:54 +0000",
+  "message_id": "<tAv4B3mpb43YH2pgTqS9@SERVER12A>",
+  "reply_to": [],
+  "return_path": "bm@alnakhbalawali.ly",
+  "sender_ip": "74.125.227.131",
+  "received": [
+   "from CY5PR10MB6071.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Tue, 10 Nov 2026 20:15:02 +0000",
+   "from CH0PR03CA0243.namprd03.prod.outlook.com (2603:10b6:610:e5::8) by CY5PR10MB6071.namprd10.prod.outlook.com (2603:10b6:930:39::12) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.615.8; Tue, 10 Nov 2026 20:14:59 +0000",
+   "from CH2PEPF00000140.namprd02.prod.outlook.com (2603:10b6:610:e5:cafe::2b) by CH0PR03CA0243.outlook.office365.com (2603:10b6:610:e5::8) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Tue, 10 Nov 2026 20:14:57 +0000",
+   "from mail-pj2-f3.google.com (74.125.227.131) by CH2PEPF00000140.mail.protection.outlook.com (10.167.244.72) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.4 via Frontend Transport; Tue, 10 Nov 2026 20:14:57 +0000",
+   "by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3ada6c66964so773759a91.0 for <phishing@pot>; Tue, 10 Nov 2026 12:14:57 -0800 (PST)",
+   "from EC2AMAZ-E0PBTD5 ([2600:1f14:2853:2d00:3fa0:88f8:bb54:750b]) by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b181b9419bsm264551a91.0.2026.11.10.12.14.55 (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Tue, 10 Nov 2026 12:14:55 -0800 (PST)"
+  ],
+  "auth": {
+   "spf": {
+    "result": "pass",
+    "detail": "(sender IP is 74.125.227.131) smtp.mailfrom=alnakhbalawali.ly",
+    "state": "pass"
+   },
+   "dkim": {
+    "result": "pass",
+    "detail": "(signature was verified) header.d=alnakhbalawali.ly",
+    "state": "pass"
+   },
+   "dmarc": {
+    "result": "pass",
+    "detail": "action=none header.from=alnakhbalawali.ly",
+    "state": "pass"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": false,
+  "size": 242939,
+  "preview": "Hi there, We noticed a request to modify your registered phone number. Fоr уоur rеfеrеnсе, thе rеquеѕt dеtаіlѕ аrе lіѕtеd bеlоw: * Ѕtаtuѕ: Реndіng Rеvіеw * Nеw Рhоnе Numbеr: +1 XXX XXX-4834 * Rеquеѕt Dаtе: Tue, November 10, 2026 Іf уоu ѕubmіttеd іt, thеrе'ѕ nоthіng уоu nееd tо dо rіght nоw. Ԝе'll lеt уоu knоw оnсе thе rеvіеw іѕ соmрlеtе. Іf уоu dоn't rесоgnіzе thіѕ rеquеѕt, рlеаѕе саll оur ѕuрроrt tеаm аt +1 866 237-7918 <tel:+18662377918> . Thank you, Account Management Team Buenas Sra. Elizabeth Si correcto pero necesito que usted me confirme si desea la devolución a cuenta de Dell y así nos"
+ },
+ "urls": [
+  {
+   "url": "https://mxwsiv.alnakhbalawali.ly/soporte",
+   "defanged": "hxxps://mxwsiv[.]alnakhbalawali[.]ly/soporte",
+   "host": "mxwsiv.alnakhbalawali.ly",
+   "domain": "alnakhbalawali.ly",
+   "text": "www.alnakhbalawali.ly/soporte",
+   "score": 0.0,
+   "status": "clean",
+   "findings": []
+  },
+  {
+   "url": "https://mxwsiv.alnakhbalawali.ly/estadopedido",
+   "defanged": "hxxps://mxwsiv[.]alnakhbalawali[.]ly/estadopedido",
+   "host": "mxwsiv.alnakhbalawali.ly",
+   "domain": "alnakhbalawali.ly",
+   "text": "www.alnakhbalawali.ly/estadopedido",
+   "score": 0.0,
+   "status": "clean",
+   "findings": []
+  }
+ ],
+ "attachments": [
+  {
+   "name": "ATT000001",
+   "type": "application/octet-stream",
+   "size": 160416,
+   "inline_image": false,
+   "findings": [],
+   "md5": "63d6c86bbb47a4cef6cfb1d2a634d953",
+   "sha1": "8a141f5c03d8c9273898f0395818060be0f7367a",
+   "sha256": "c627014b483aa8b77fc8252de937ec2ee1130af19837fb6c03bf8d3afd0193d0",
+   "score": 0.0,
+   "status": "clean"
+  }
+ ],
+ "hashes": {
+  "md5": "18be80252a52561b1c2b9dece6be9b64",
+  "sha1": "9894b656d72ef926cc0102ae854538b7f968961e",
+  "sha256": "d4651e3eb62b4b8c3fd6c7e6fafca9d7f9ce17a312de3828fb44506c80da34f8"
+ },
+ "score": 0.9055,
+ "heuristic_score": 0.9055,
+ "verdict": "Phishing",
+ "confidence": 90.5,
+ "findings": [
+  {
+   "weight": 0.65,
+   "category": "Sender",
+   "message": "Sender name uses hidden or look-alike characters to imitate “coinbase customer assistance”"
+  },
+  {
+   "weight": 0.6,
+   "category": "Sender",
+   "message": "Sender name says “coinbase” but the address is at alnakhbalawali.ly"
+  },
+  {
+   "weight": 0.25,
+   "category": "Content",
+   "message": "Asks for account or payment details: “confirme si desea la devolucion a cuenta”"
+  },
+  {
+   "weight": 0.1,
+   "category": "Sender",
+   "message": "No visible recipient"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 2
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-13926.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-13926.eml"
+ }
+}

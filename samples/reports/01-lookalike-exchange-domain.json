@@ -1,0 +1,120 @@
+{
+ "id": "124cf374e16847b3be0adda587677ec5",
+ "kind": "url",
+ "name": "hxxps://www[.]xn--bestchnge-b3a[.]com",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": null,
+ "urls": [
+  {
+   "url": "https://www.xn--bestchnge-b3a.com",
+   "defanged": "hxxps://www[.]xn--bestchnge-b3a[.]com",
+   "host": "www.xn--bestchnge-b3a.com",
+   "domain": "xn--bestchnge-b3a.com",
+   "text": "",
+   "score": 0.68,
+   "status": "malicious",
+   "findings": [
+    {
+     "weight": 0.6,
+     "message": "Internationalised domain with look-alike characters, displayed as www.bestchånge.com"
+    },
+    {
+     "weight": 0.2,
+     "message": "Many hyphens in the host name"
+    }
+   ],
+   "intel": [
+    {
+     "service": "phishtank",
+     "label": "PhishTank",
+     "target": "https://www.xn--bestchnge-b3a.com",
+     "status": "malicious",
+     "summary": "Verified phish #9581204",
+     "link": "https://phishtank.org/phish_detail.php?phish_id=9581204"
+    }
+   ]
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "3cd4775edf1d2b239bdace8e1be4fd21",
+  "sha1": "d9896bcd22085820418463b3d4700630ca82eaac",
+  "sha256": "7be79d250d9a42d42c37a772225799a378be39ec97b6cbc139bc14499f4fca2c"
+ },
+ "score": 0.984,
+ "heuristic_score": 0.68,
+ "verdict": "Phishing",
+ "confidence": 98.4,
+ "findings": [
+  {
+   "weight": 0.95,
+   "category": "Threat intelligence",
+   "message": "PhishTank: Verified phish #9581204 — hxxps://www[.]xn--bestchnge-b3a[.]com"
+  },
+  {
+   "weight": 0.6,
+   "category": "URL",
+   "message": "Internationalised domain with look-alike characters, displayed as www.bestchånge.com — www[.]xn--bestchnge-b3a[.]com"
+  },
+  {
+   "weight": 0.2,
+   "category": "URL",
+   "message": "Many hyphens in the host name — www[.]xn--bestchnge-b3a[.]com"
+  }
+ ],
+ "intel": [
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "target": "https://www.xn--bestchnge-b3a.com",
+   "status": "malicious",
+   "summary": "Verified phish #9581204",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9581204"
+  }
+ ],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "malicious",
+   "summary": "Verified phish #9581204",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9581204"
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 1,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "PhishTank #9581204, submitted 27 December 2026, listed as a valid phish on 27 December 2026",
+  "link": "https://phishtank.org/phish_detail.php?phish_id=9581204"
+ }
+}

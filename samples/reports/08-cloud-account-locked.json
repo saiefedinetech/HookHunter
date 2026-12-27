@@ -1,0 +1,170 @@
+{
+ "id": "61db043e4710b77443f0f0b401f60fd0",
+ "kind": "email",
+ "name": "sample-14153.eml",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": {
+  "from_name": "Payment Declined",
+  "from_address": "21s9t4ku@es2xbjss77zcu906ds9pwfi86hr9ng8nagy7b7zffb9rlton0ve1wv58dsfd.com",
+  "from": "Payment Declined <21S9T4KU@ES2XBJSS77ZCU906DS9PWFI86HR9NG8NAGY7B7ZFFB9RLTON0VE1WV58DSFD.com>",
+  "to": "phishing@pot",
+  "subject": "Your Cloud ID has been locked. Your photos and videos will be removed!...",
+  "date": "Sun, 01 Nov 2026 00:40:58 +0000",
+  "message_id": "<75FH0QJFEET1UW7IHZ1BYPVURUJE@cdon.fr>",
+  "reply_to": [],
+  "return_path": "return@biokustannus.com",
+  "sender_ip": "130.131.4.157",
+  "received": [
+   "from CH0PR10MB5196.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sun, 1 Nov 2026 00:51:18 +0000",
+   "from DS7P221CA0039.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:25e::7) by CH0PR10MB5196.namprd10.prod.outlook.com (2603:10b6:610:c0::18) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.569.11; Sun, 1 Nov 2026 00:51:17 +0000",
+   "from DM3NAM02FT042.eop-nam02.prod.protection.outlook.com (2603:10b6:8:25e:cafe::83) by DS7P221CA0039.outlook.office365.com (2603:10b6:8:25e::7) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.569.11 via Frontend Transport; Sun, 1 Nov 2026 00:51:17 +0000",
+   "from vw33.biokustannus.com (130.131.4.157) by DM3NAM02FT042.mail.protection.outlook.com (10.13.4.213) with Microsoft SMTP Server id 15.21.592.6 via Frontend Transport; Sun, 1 Nov 2026 00:51:16 +0000"
+  ],
+  "auth": {
+   "spf": {
+    "result": "pass",
+    "detail": "(sender IP is 130.131.4.157) smtp.mailfrom=biokustannus.com",
+    "state": "pass"
+   },
+   "dkim": {
+    "result": "none",
+    "detail": "(message not signed) header.d=none",
+    "state": "none"
+   },
+   "dmarc": {
+    "result": "none",
+    "detail": "action=none header.from=ES2XBJSS77ZCU906DS9PWFI86HR9NG8NAGY7B7ZFFB9RLTON0VE1WV58DSFD.com",
+    "state": "none"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": true,
+  "size": 20535,
+  "preview": "Cloud ® Payment attempt failure while renewing your subscription for cloud Storage We were unable to successfully renew your cloud storage ❕ Your photos and videos need continued storage access Dear phishing@pot, Your Payment Method has expired : update your payment details If you don't have enough Cloud space, you can upgrade storage plan Order details: Subscription ID : N7****33-ES User Mail : phishing@pot Expiration date : Sun, 01 Nov 2026 00:40:58 +0000 Without cloud space.you may not be able store all off your data and filers in the cloud service.cloud is a cloud storage and If you do not"
+ },
+ "urls": [
+  {
+   "url": "http://nrsttgyocvibnogxzh.bringyournewproduct.org/cl/158305_md/3002/8761659/280/521/6aa7f5aff5f5a85882119a25",
+   "defanged": "hxxp://nrsttgyocvibnogxzh[.]bringyournewproduct[.]org/cl/158305_md/3002/8761659/280/521/6aa7f5aff5f5a85882119a25",
+   "host": "nrsttgyocvibnogxzh.bringyournewproduct.org",
+   "domain": "bringyournewproduct.org",
+   "text": "Cloud ® Payment attempt failure while renewing your subscription for cloud Storage We were unable to successfully renew your cloud storage ❕ Your photos and videos need continued storage access Dear p",
+   "score": 0.1,
+   "status": "clean",
+   "findings": [
+    {
+     "weight": 0.1,
+     "message": "Not encrypted (http)"
+    }
+   ]
+  },
+  {
+   "url": "http://nrsttgyocvibnogxzh.bringyournewproduct.org/un/158305_md/3002/8761659/280/521/6aa7f5aff5f5a85882119a25",
+   "defanged": "hxxp://nrsttgyocvibnogxzh[.]bringyournewproduct[.]org/un/158305_md/3002/8761659/280/521/6aa7f5aff5f5a85882119a25",
+   "host": "nrsttgyocvibnogxzh.bringyournewproduct.org",
+   "domain": "bringyournewproduct.org",
+   "text": "unsubscribe",
+   "score": 0.1,
+   "status": "clean",
+   "findings": [
+    {
+     "weight": 0.1,
+     "message": "Not encrypted (http)"
+    }
+   ]
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "82126153e280f15d7043fc8efabf52c3",
+  "sha1": "220e16b4aebff6141bd528237af58e1aa7c2dae6",
+  "sha256": "2931e3ba551614a05b3c599542d75eb60883d25b2aba926dff216f8b0a5232a4"
+ },
+ "score": 0.7955,
+ "heuristic_score": 0.7955,
+ "verdict": "Phishing",
+ "confidence": 79.5,
+ "findings": [
+  {
+   "weight": 0.35,
+   "category": "Sender",
+   "message": "Sender domain looks randomly generated"
+  },
+  {
+   "weight": 0.3,
+   "category": "Content",
+   "message": "Pressure or threat: “cloud id has been locked”"
+  },
+  {
+   "weight": 0.25,
+   "category": "Content",
+   "message": "Asks for account or payment details: “update your payment details”"
+  },
+  {
+   "weight": 0.2,
+   "category": "Content",
+   "message": "Mentions a subscription renewal or charge: “subscription for cloud storage we were unable to successfully renew”"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "DKIM gave no valid result (none)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "DMARC gave no valid result (none)"
+  },
+  {
+   "weight": 0.075,
+   "category": "URL",
+   "message": "Not encrypted (http) — nrsttgyocvibnogxzh[.]bringyournewproduct[.]org"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 2
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-14153.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-14153.eml"
+ }
+}

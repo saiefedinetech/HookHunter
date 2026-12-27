@@ -1,0 +1,136 @@
+{
+ "id": "a6ccfc7b0c73650635cefdd343e67ea3",
+ "kind": "email",
+ "name": "sample-14182.eml",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": {
+  "from_name": "Prime Family - Service Client",
+  "from_address": "metabase@courtroomconnect.com",
+  "from": "Prime Family - Service Client <metabase@courtroomconnect.com>",
+  "to": "<>",
+  "subject": "Stuntmaster, merci pour votre abonnement !",
+  "date": "Wed, 25 Nov 2026 01:34:46 +0000",
+  "message_id": "<H0596BszKu8mB6MJpeHRg.1795570486614@postal.metabase>",
+  "reply_to": [
+   "no-reply@courtroomconnect.com"
+  ],
+  "return_path": "metabase@courtroomconnect.com",
+  "sender_ip": "",
+  "received": [
+   "from mail-pf1-f226.google.com (mail-pf1-f226.google.com [209.85.210.226]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA512) (No client certificate requested) by mailin050.protonmail.ch (Postfix) with ESMTPS id 4jZ2Kh3XbJz3V for <phishing@pot@protonmail.ch>; Wed, 25 Nov 2026 01:34:48 +0000 (UTC)",
+   "by mail-pf1-f226.google.com with SMTP id d2e1a72fcca58-8b904d10882so2102836b3a.0 for <phishing@pot@protonmail.ch>; Tue, 24 Nov 2026 17:34:48 -0800 (PST)",
+   "from metabase (ec2-50-16-135-5.compute-1.amazonaws.com. [50.16.135.5]) by smtp-relay.gmail.com with ESMTPS id 41be03b00d2f7-cde6cfec4e7sm121638a12.16.2026.11.24.17.34.46 for <phishing@pot@protonmail.ch> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Tue, 24 Nov 2026 17:34:46 -0800 (PST)"
+  ],
+  "auth": {
+   "spf": {
+    "result": "none",
+    "detail": "No result recorded in the headers",
+    "state": "none"
+   },
+   "dkim": {
+    "result": "none",
+    "detail": "No result recorded in the headers",
+    "state": "none"
+   },
+   "dmarc": {
+    "result": "pass",
+    "detail": "(p=none dis=none) header.from=courtroomconnect.com",
+    "state": "pass"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": false,
+  "size": 18943,
+  "preview": "ABONNEMENT ACTIVÉ LE 25 novembre 2026 TOTAL 69,90 CHF/an N° DE COMMANDE D01-5073239-8521019 Abonnement confirmé Votre abonnement Amazon Prime a été activé avec succès. prime Amazon Prime - Abonnement Annuel Renouvellement automatique le 25 novembre 2027 ✓ Actif — Accès Premium disponible immédiatement Abonnement actif ⚠ Vous n'êtes pas à l'origine de cette demande ? Si vous n'avez pas souscrit à cet abonnement, vous pouvez annuler immédiatement votre adhésion et demander un remboursement intégral. Annuler cet abonnement Détails de facturation Nom Prénom StuntMaster Méthode de paiement Prélèvem"
+ },
+ "urls": [
+  {
+   "url": "https://mon-abonnement.info/?email=wbks4@protonmail.ch",
+   "defanged": "hxxps://mon-abonnement[.]info/?email=wbks4@protonmail.ch",
+   "host": "mon-abonnement.info",
+   "domain": "mon-abonnement.info",
+   "text": "Annuler cet abonnement",
+   "score": 0.0,
+   "status": "clean",
+   "findings": []
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "7bb3bebebd793e483717c7ff3f36e2ba",
+  "sha1": "573dce3202f4a6d15ca8ec18f557de07114a9935",
+  "sha256": "13202411138ba222a61f285397d31c25cfcaad389555f899d934b9aef4d41f83"
+ },
+ "score": 0.3585,
+ "heuristic_score": 0.3585,
+ "verdict": "Low risk",
+ "confidence": 64.1,
+ "findings": [
+  {
+   "weight": 0.12,
+   "category": "URL",
+   "message": "None of the links belong to the sender's domain (courtroomconnect.com)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "SPF gave no valid result (none)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "DKIM gave no valid result (none)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Sender",
+   "message": "No visible recipient"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-14182.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-14182.eml"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "71f86440b370a2d0d80cc1f45dd72893",
+ "kind": "url",
+ "name": "hxxps://registropersonalbcp[.]site/",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": null,
+ "urls": [
+  {
+   "url": "https://registropersonalbcp.site/",
+   "defanged": "hxxps://registropersonalbcp[.]site/",
+   "host": "registropersonalbcp.site",
+   "domain": "registropersonalbcp.site",
+   "text": "",
+   "score": 0.3,
+   "status": "malicious",
+   "findings": [
+    {
+     "weight": 0.3,
+     "message": "Top-level domain .site is often abused"
+    }
+   ],
+   "intel": [
+    {
+     "service": "phishtank",
+     "label": "PhishTank",
+     "target": "https://registropersonalbcp.site/",
+     "status": "malicious",
+     "summary": "Verified phish #9580178",
+     "link": "https://phishtank.org/phish_detail.php?phish_id=9580178"
+    }
+   ]
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "10a8800c78ab1680a8dc83be0194ae89",
+  "sha1": "4ce206485b63d82f6feecb963be61eef0db0d2ea",
+  "sha256": "72e461580f97dea71525235cf3124fedd42aad6da2ecd2aa99c55c44d1a2e007"
+ },
+ "score": 0.965,
+ "heuristic_score": 0.3,
+ "verdict": "Phishing",
+ "confidence": 96.5,
+ "findings": [
+  {
+   "weight": 0.95,
+   "category": "Threat intelligence",
+   "message": "PhishTank: Verified phish #9580178 — hxxps://registropersonalbcp[.]site/"
+  },
+  {
+   "weight": 0.3,
+   "category": "URL",
+   "message": "Top-level domain .site is often abused — registropersonalbcp[.]site"
+  }
+ ],
+ "intel": [
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "target": "https://registropersonalbcp.site/",
+   "status": "malicious",
+   "summary": "Verified phish #9580178",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580178"
+  }
+ ],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "malicious",
+   "summary": "Verified phish #9580178",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580178"
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 1,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "PhishTank #9580178, submitted 23 December 2026, listed as a valid phish on 27 December 2026",
+  "link": "https://phishtank.org/phish_detail.php?phish_id=9580178"
+ }
+}

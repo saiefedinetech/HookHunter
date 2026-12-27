@@ -1,0 +1,164 @@
+{
+ "id": "73005827a2b9e50f7ff52efb689a5c4e",
+ "kind": "email",
+ "name": "sample-3540.eml",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": {
+  "from_name": "Annual Tax - Report",
+  "from_address": "report-bwtbsxgwnhtivgbzu@jembawuks.travelincentralamerica.com",
+  "from": "Annual Tax - Report <report-bwtbsxgwnhtivgbzu@jembawuks.travelincentralamerica.com>",
+  "to": "statement345.alert@irs.official.com",
+  "subject": "[ lRS : Report ] - Your refund is ready to be proceed.",
+  "date": "Sun, 10 Dec 2023 22:09:19 +0700",
+  "message_id": "<CAOWiGPeZQ4SW2PvwtbKuRwTo4s-+KKYn5cTstzp_Eq68yFs-0g@mail.gmail.com>",
+  "reply_to": [],
+  "return_path": "report-bwtbsxgwnhtivgbzu@jembawuks.travelincentralamerica.com",
+  "sender_ip": "209.85.208.46",
+  "received": [
+   "from CPTP215MB1721.LAMP215.PROD.OUTLOOK.COM (2603:10d6:103:11a::9) by CPWP215MB2144.LAMP215.PROD.OUTLOOK.COM with HTTPS; Sun, 10 Dec 2023 15:09:35 +0000",
+   "from DB3PR06CA0013.eurprd06.prod.outlook.com (2603:10a6:8:1::26) by CPTP215MB1721.LAMP215.PROD.OUTLOOK.COM (2603:10d6:103:11a::9) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7068.32; Sun, 10 Dec 2023 15:09:33 +0000",
+   "from DBAEUR03FT047.eop-EUR03.prod.protection.outlook.com (2603:10a6:8:1:cafe::7d) by DB3PR06CA0013.outlook.office365.com (2603:10a6:8:1::26) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7068.32 via Frontend Transport; Sun, 10 Dec 2023 15:09:32 +0000",
+   "from mail-ed1-f46.google.com (209.85.208.46) by DBAEUR03FT047.mail.protection.outlook.com (100.127.143.25) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7091.21 via Frontend Transport; Sun, 10 Dec 2023 15:09:32 +0000",
+   "by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-550dd0e3304so1639613a12.1 for <math.kichuu@hotmail.com>; Sun, 10 Dec 2023 07:09:32 -0800 (PST)"
+  ],
+  "auth": {
+   "spf": {
+    "result": "none",
+    "detail": "None (protection.outlook.com: jembawuks.travelincentralamerica.com does not designate permitted sender hosts)",
+    "state": "none"
+   },
+   "dkim": {
+    "result": "pass",
+    "detail": "(signature was verified) header.d=jembawuks-travelincentralamerica-com.20230601.gappssmtp.com",
+    "state": "pass"
+   },
+   "dmarc": {
+    "result": "none",
+    "detail": "action=none header.from=jembawuks.travelincentralamerica.com",
+    "state": "none"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": false,
+  "size": 131298,
+  "preview": "Check the PDF that we attached and fill in your document to complete the refund. Check the PDF that we attached and fill in your document to complete the refund."
+ },
+ "urls": [
+  {
+   "url": "https://penenen.lakesidecollisioncenter.com/?hujoJShBNCwq",
+   "defanged": "hxxps://penenen[.]lakesidecollisioncenter[.]com/?hujoJShBNCwq",
+   "host": "penenen.lakesidecollisioncenter.com",
+   "domain": "lakesidecollisioncenter.com",
+   "text": "[in attachment Informations.pdf]",
+   "score": 0.0,
+   "status": "clean",
+   "findings": []
+  }
+ ],
+ "attachments": [
+  {
+   "name": "Informations.pdf",
+   "type": "application/pdf",
+   "size": 88373,
+   "inline_image": false,
+   "findings": [
+    {
+     "weight": 0.15,
+     "message": "PDF contains 1 clickable link(s)"
+    }
+   ],
+   "md5": "0d76b07ee7336c1c168b5f3195136dd4",
+   "sha1": "42f530352546a089369a2ac8a8aa0d5dec44e642",
+   "sha256": "45bb2eca45c32dd7163508cf018c8d93ffc964ac08a6164ac87f8b09f3cbe554",
+   "score": 0.15,
+   "status": "clean"
+  }
+ ],
+ "hashes": {
+  "md5": "bc55685334cd46428d67f377d5b33fe2",
+  "sha1": "9e454bc72088366680cc9a5ab0d35229c7fe2c1e",
+  "sha256": "c2d0c1f1a08f8fd62042b69ea38130e02160d1ac4f08f0eabed3d3c5fe7be9b3"
+ },
+ "score": 0.6607,
+ "heuristic_score": 0.6607,
+ "verdict": "Suspicious",
+ "confidence": 66.1,
+ "findings": [
+  {
+   "weight": 0.3,
+   "category": "Content",
+   "message": "Promises money or a reward: “refund is ready”"
+  },
+  {
+   "weight": 0.2,
+   "category": "Content",
+   "message": "Pushes the reader to open the attachment"
+  },
+  {
+   "weight": 0.15,
+   "category": "Attachment",
+   "message": "PDF contains 1 clickable link(s) — Informations.pdf"
+  },
+  {
+   "weight": 0.12,
+   "category": "URL",
+   "message": "None of the links belong to the sender's domain (travelincentralamerica.com)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "SPF gave no valid result (none)"
+  },
+  {
+   "weight": 0.1,
+   "category": "Authentication",
+   "message": "DMARC gave no valid result (none)"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-3540.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-3540.eml"
+ }
+}

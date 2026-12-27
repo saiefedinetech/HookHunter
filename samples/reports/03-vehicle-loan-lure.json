@@ -1,0 +1,111 @@
+{
+ "id": "737f08828cf588e57f40f849a685aff7",
+ "kind": "url",
+ "name": "hxxps://vehicularampliiamos[.]sbs/",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": null,
+ "urls": [
+  {
+   "url": "https://vehicularampliiamos.sbs/",
+   "defanged": "hxxps://vehicularampliiamos[.]sbs/",
+   "host": "vehicularampliiamos.sbs",
+   "domain": "vehicularampliiamos.sbs",
+   "text": "",
+   "score": 0.3,
+   "status": "malicious",
+   "findings": [
+    {
+     "weight": 0.3,
+     "message": "Top-level domain .sbs is often abused"
+    }
+   ],
+   "intel": [
+    {
+     "service": "phishtank",
+     "label": "PhishTank",
+     "target": "https://vehicularampliiamos.sbs/",
+     "status": "malicious",
+     "summary": "Verified phish #9580512",
+     "link": "https://phishtank.org/phish_detail.php?phish_id=9580512"
+    }
+   ]
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "5bdabb9d9f581edfc4100b8a8c51e1d4",
+  "sha1": "aa19caebccf5b6fc95b556d3deb4c711f319d40f",
+  "sha256": "80df0f19d121b8d558c9683cc583caca431bc182e8afb4bfbe4f67591a74e35f"
+ },
+ "score": 0.965,
+ "heuristic_score": 0.3,
+ "verdict": "Phishing",
+ "confidence": 96.5,
+ "findings": [
+  {
+   "weight": 0.95,
+   "category": "Threat intelligence",
+   "message": "PhishTank: Verified phish #9580512 — hxxps://vehicularampliiamos[.]sbs/"
+  },
+  {
+   "weight": 0.3,
+   "category": "URL",
+   "message": "Top-level domain .sbs is often abused — vehicularampliiamos[.]sbs"
+  }
+ ],
+ "intel": [
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "target": "https://vehicularampliiamos.sbs/",
+   "status": "malicious",
+   "summary": "Verified phish #9580512",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580512"
+  }
+ ],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "malicious",
+   "summary": "Verified phish #9580512",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580512"
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 1,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "PhishTank #9580512, submitted 24 December 2026, listed as a valid phish on 27 December 2026",
+  "link": "https://phishtank.org/phish_detail.php?phish_id=9580512"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "09eb43c854914c442cd47ff17d1d24fc",
+ "kind": "url",
+ "name": "hxxps://empiezatucredi[.]viazonapersonal[.]sbs/",
+ "version": "1.0.0",
+ "created": "2026-12-27 13:10 UTC",
+ "email": null,
+ "urls": [
+  {
+   "url": "https://empiezatucredi.viazonapersonal.sbs/",
+   "defanged": "hxxps://empiezatucredi[.]viazonapersonal[.]sbs/",
+   "host": "empiezatucredi.viazonapersonal.sbs",
+   "domain": "viazonapersonal.sbs",
+   "text": "",
+   "score": 0.3,
+   "status": "malicious",
+   "findings": [
+    {
+     "weight": 0.3,
+     "message": "Top-level domain .sbs is often abused"
+    }
+   ],
+   "intel": [
+    {
+     "service": "phishtank",
+     "label": "PhishTank",
+     "target": "https://empiezatucredi.viazonapersonal.sbs/",
+     "status": "malicious",
+     "summary": "Verified phish #9580496",
+     "link": "https://phishtank.org/phish_detail.php?phish_id=9580496"
+    }
+   ]
+  }
+ ],
+ "attachments": [],
+ "hashes": {
+  "md5": "03fa69a3ab7e34d411203149512540e8",
+  "sha1": "e1d69d1bd8af242965d576db38bc4218cfd43d5e",
+  "sha256": "6a4713187e9cc22316301873a89c300b825657652444846da576aaa2b622fd76"
+ },
+ "score": 0.965,
+ "heuristic_score": 0.3,
+ "verdict": "Phishing",
+ "confidence": 96.5,
+ "findings": [
+  {
+   "weight": 0.95,
+   "category": "Threat intelligence",
+   "message": "PhishTank: Verified phish #9580496 — hxxps://empiezatucredi[.]viazonapersonal[.]sbs/"
+  },
+  {
+   "weight": 0.3,
+   "category": "URL",
+   "message": "Top-level domain .sbs is often abused — empiezatucredi[.]viazonapersonal[.]sbs"
+  }
+ ],
+ "intel": [
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "target": "https://empiezatucredi.viazonapersonal.sbs/",
+   "status": "malicious",
+   "summary": "Verified phish #9580496",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580496"
+  }
+ ],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "malicious",
+   "summary": "Verified phish #9580496",
+   "link": "https://phishtank.org/phish_detail.php?phish_id=9580496"
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "No attachment to check",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 1,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 0
+ },
+ "source": {
+  "text": "PhishTank #9580496, submitted 24 December 2026, listed as a valid phish on 27 December 2026",
+  "link": "https://phishtank.org/phish_detail.php?phish_id=9580496"
+ }
+}
