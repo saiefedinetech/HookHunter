@@ -7,7 +7,7 @@
 
 VirusTotal, URLScan.io and MalwareBazaar were not queried for these ten reports.
 
-Sample 9 is a miss: the offline rules rate this French "Amazon Prime" email as Low risk. It is kept to show the limits of the rules.
+Samples 7, 9 and 10 only reach Suspicious. They are kept as they are, to show the limits of the offline rules. Version 1.0 rated sample 9, a French "Amazon Prime" email, as Low risk.
 
 ## Run them again
 
