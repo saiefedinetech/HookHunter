@@ -10,6 +10,7 @@ from test_engine import BAD, make
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(analyzer.intel, "lookup", lambda u, f, e=True: ([], {}))
+    monkeypatch.setattr(analyzer.intel, "domain_dates", lambda d: {})
     web._hits.clear()
     return web.app.test_client()
 

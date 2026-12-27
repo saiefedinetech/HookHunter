@@ -1,3 +1,4 @@
+import base64
 import io
 import zipfile
 from email.message import EmailMessage
@@ -121,7 +122,7 @@ class Fake:
 def fake_api(monkeypatch, **answers):
     def request(method, url, **kw):
         assert "timeout" in kw
-        return next(v for k, v in answers.items() if k in url)
+        return next((v for k, v in answers.items() if k in url), Fake({}, 404))
     monkeypatch.setattr(intel.requests, "request", request)
     monkeypatch.setattr(config, "VT_API_KEY", "k")
     monkeypatch.setattr(config, "ABUSECH_AUTH_KEY", "k")
@@ -153,3 +154,55 @@ def test_failed_lookup_is_never_shown_as_safe(monkeypatch):
     fake_api(monkeypatch, virustotal=Fake({}, 500), urlscan=Fake({}, 429), phishtank=Fake({}, 509), abuse=Fake({"query_status": "unknown_auth_key"}))
     r = analyze_url("https://example.com/")
     assert {s["status"] for s in r["intel_summary"]} == {"error", "skipped"}
+
+
+# A QR code that holds https://login-check.example.top/a
+QR = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABOUlEQVR4Xu1Wu23FQAyjjNdTG3j/sW4DaQIGPF+aBKnkMqoEAyYkfmSH8LP6+v"
+    "UI+H/2JwcRkQAScdohV5QQ2dW12zn3kRDuJtPtDO9zvNFFQ+2a7HvwolINPZATPL+rQiXDkqiGeCEEwO+tAdYoHx/AkjbuheQTvsm+kEiyJEGU"
+    "mxrioarIKhAscYynLQJBoog53h6OoIl8Y9+yXwz2AM/23dxzw4nrcc5Ej8su7kS3vbLQczy0dbi7rQhqNp/9V7SsQuEV/haw1Cd193Bfz7dDRu"
+    "6IvKDv8sa1fEsZr/Bnl9jMMI0z/0G7SAeXGuftwv6oLUT5oPb0nloPW8ZWEeVxR/fK2Yq0TQh0EDnz88lqYSFT5eM/za8r606txE7x5B4c/kyc"
+    "rafpvb/MWiCQJ3BD/uL/f3Kk7xdp5MAToMqctgAAAABJRU5ErkJggg=="
+)
+
+
+def test_link_in_qr_code():
+    m = EmailMessage()
+    m["From"], m["To"], m["Subject"] = "HR <hr@example.com>", "bob@example.org", "Document"
+    m.set_content("Scan the code")
+    m.add_attachment(QR, maintype="image", subtype="png", filename="code.png")
+    r = analyze_email(m.as_bytes(), online=False)
+    assert r["urls"][0]["url"] == "https://login-check.example.top/a" and "QR code" in r["urls"][0]["text"]
+    assert any("QR code" in f["message"] for f in r["findings"])
+
+
+@pytest.mark.parametrize("age,weight", [(3, 0.55), (60, 0.35), (900, None)])
+def test_new_domain_raises_the_score(monkeypatch, age, weight):
+    from datetime import datetime, timedelta, timezone
+    day = (datetime.now(timezone.utc) - timedelta(days=age)).strftime("%Y-%m-%dT00:00:00Z")
+    fake_api(monkeypatch, rdap=Fake({"events": [{"eventAction": "registration", "eventDate": day}]}), urlscan=Fake({"results": []}))
+    r = analyze_url("https://fresh-domain.com/")
+    assert r["domains"][0]["age_days"] in (age, age + 1)
+    assert [f["weight"] for f in r["findings"] if f["category"] == "Domain age"] == ([weight] if weight else [])
+    build_pdf(r)
+
+
+@pytest.mark.parametrize("subject,text", [
+    ("تنبيه من البريد التونسي", "عزيزي الحريف، تم تعليق حسابك. يرجى تأكيد معلوماتك وإدخال الرقم السري خلال 24 ساعة."),
+    ("La Poste Tunisienne: votre carte D17 est suspendue", "Votre compte D17 est bloqué. Saisissez votre code de carte D17 pour le réactiver."),
+    ("Ooredoo", "Mabrouk! rba7t cadeau men Ooredoo. Confirmez votre compte Ooredoo avant ce soir.")])
+def test_tunisian_lures(subject, text):
+    r = analyze_email(make("Service Client <info@mail-alerte.top>", subject, text + " https://poste-d17.top/verif"), online=False)
+    assert r["verdict"] == "Phishing"
+
+
+def test_real_tunisian_senders_are_low_risk():
+    for sender, text in (("La Poste Tunisienne <info@poste.tn>", "Votre relevé D17 est disponible. https://www.poste.tn/"),
+                         ("BIAT <contact@biat.com.tn>", "Votre relevé BIAT est disponible. https://www.biat.com.tn/")):
+        assert analyze_email(make(sender, "Relevé mensuel", text), online=False)["verdict"] == "Low risk"
+
+
+def test_brand_in_text_and_free_address():
+    r = analyze_email(make("Client Service <abc123@gmail.com>", "Invoice", "Your Netflix subscription will be renewed. Netflix charged $300."), online=False)
+    messages = " ".join(f["message"] for f in r["findings"])
+    assert "Text speaks for “netflix”" in messages and "free gmail.com address" in messages
