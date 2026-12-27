@@ -1,0 +1,92 @@
+# HookHunter
+
+Open source phishing analysis platform, built with Python and Flask.
+
+HookHunter helps analysts decide quickly whether an email or a link is phishing. It reads the message, checks its authentication, links and attachments, compares them with threat intelligence, and explains its verdict in a report ready to share.
+
+Created by **Saiefedine Nefzi**: [LinkedIn](https://www.linkedin.com/in/saiefedine-nefzi-4678a1413/) · [GitHub](https://github.com/saiefedinetech)
+
+![HookHunter](docs/banner.png)
+
+Upload an `.eml` file or paste a link. HookHunter:
+
+- extracts the headers and the SPF, DKIM and DMARC results
+- finds the URLs, including links inside PDF and HTML attachments
+- inspects the attachments and generates MD5, SHA1 and SHA256 hashes
+- queries VirusTotal, URLScan.io, PhishTank and MalwareBazaar
+- gives a verdict, lists the reasons behind it, and generates a PDF report
+
+![Analysis result](docs/result.png)
+
+## Run it locally
+
+Python 3.11 or later.
+
+```bash
+pip install -r requirements.txt
+python app.py            # http://127.0.0.1:5000
+```
+
+Command line:
+
+```bash
+python -m hookhunter message.eml --pdf report.pdf
+python -m hookhunter https://example.com/login --offline
+```
+
+Tests: `pip install pytest && python -m pytest`
+
+## API keys
+
+All are optional and set as environment variables. Without a key, the service shows "API key not configured" and does not affect the verdict.
+
+| Variable | Service | Where to get it |
+|---|---|---|
+| `VT_API_KEY` | VirusTotal | Your VirusTotal profile, under API key |
+| `ABUSECH_AUTH_KEY` | MalwareBazaar | https://auth.abuse.ch |
+| `URLSCAN_API_KEY` | URLScan.io | Settings & API. Existing public scans can be searched without a key, at a lower limit |
+| `PHISHTANK_APP_KEY` | PhishTank | Lookups work without a key, at a lower limit |
+| `SECRET_KEY` | Session cookies | Any long random value. Render generates it |
+| `GITHUB_URL`, `LINKEDIN_URL`, `AUTHOR_NAME` | Links in the interface | Change them if you publish a fork |
+
+## Deploy on Render
+
+1. Push this repository to GitHub.
+2. In Render, choose **New**, then **Blueprint**, and select the repository. Render reads `render.yaml`.
+3. Enter the API keys you have. Leave the others empty.
+
+On Render's free plan the service sleeps after 15 minutes without traffic, and its files are erased each time. User history is therefore temporary. The 10 reference analyses are part of the repository and always remain.
+
+## Ten real phishing analyses
+
+[samples/RESULTS.md](samples/RESULTS.md) lists them, with the PDF reports in [samples/reports](samples/reports). [samples/README.md](samples/README.md) explains where they come from and what was checked.
+
+## Accuracy
+
+Offline rules only, without any threat intelligence:
+
+| Messages the rules were not tuned on | Flagged Phishing | Flagged Suspicious | Low risk |
+|---|---|---|---|
+| 700 phishing emails, random sample of [phishing_pot](https://github.com/rf-peixoto/phishing_pot) | 53.7% | 31.0% | 15.1% |
+| 2,500 legitimate emails, SpamAssassin `easy_ham` | 0.04% | 1.8% | 98.1% |
+
+One of the 700 files was empty and could not be read. The phishing set also includes ordinary spam. The legitimate set dates from 2002, so expect a different false positive rate on modern mail, especially newsletters. Reproduce the test with `scripts/evaluate.py`.
+
+## How the verdict works
+
+Each warning sign has a weight. The weights combine as `1 - (1 - w1)(1 - w2)...`. From 70% the verdict is Phishing, from 40% Suspicious, otherwise Low risk. The confidence is this rule-based score, not a measured probability.
+
+- A pass for SPF, DKIM or DMARC never lowers the score, because many phishing emails pass all three.
+- The SPF, DKIM and DMARC results are read from the header added by the receiving server. They are not recomputed.
+- "Not checked" and "Unavailable" never count as safe.
+
+## Security and privacy
+
+- Links are never opened and attachments are never run. Files are looked up by hash and never uploaded.
+- With lookups on, URLs are sent to the services above. Untick the box for private links.
+- The email is not stored. The analysis is, and anyone with its random address can open it.
+- Uploads are limited in size and number, and email content is escaped under a strict Content Security Policy.
+
+## Licence
+
+Code: MIT. Inter and DejaVu fonts: their own free licences. Reports based on phishing_pot: see [samples/README.md](samples/README.md).
