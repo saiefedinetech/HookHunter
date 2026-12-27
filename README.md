@@ -17,7 +17,7 @@ Upload an `.eml` file or paste a link. HookHunter:
 - checks how recently the domains were registered
 - inspects the attachments and generates MD5, SHA1 and SHA256 hashes
 - queries VirusTotal, URLScan.io, PhishTank and MalwareBazaar
-- recognises pressure and scam wording in English, French, Arabic and other languages, and brands such as La Poste Tunisienne, D17 and Ooredoo
+- recognises pressure and scam wording in 11 languages, and imitations of more than 100 banks, delivery companies and online services worldwide
 - gives a verdict, lists the reasons behind it, and generates a PDF report
 
 ![Analysis result](docs/result.png)
@@ -74,7 +74,11 @@ Offline rules only, without any threat intelligence:
 | 700 phishing emails, random sample of [phishing_pot](https://github.com/rf-peixoto/phishing_pot) | 55.7% | 30.6% | 13.7% |
 | 2,500 legitimate emails, SpamAssassin `easy_ham` | 0.1% | 1.8% | 98.1% |
 
-Domain age is not part of this test, because it needs the network. The Arabic rules have only been checked on written examples, because the test set has almost no Arabic mail. The phishing set also includes ordinary spam. The legitimate set dates from 2002, so expect a different false positive rate on modern mail, especially newsletters. Reproduce the test with `scripts/evaluate.py`.
+Domain age is not part of this test, because it needs the network. Languages that are rare in the test set, such as Arabic, Turkish and Russian, have only been checked on written examples. The phishing set also includes ordinary spam. The legitimate set dates from 2002, so expect a different false positive rate on modern mail, especially newsletters. Reproduce the test with `scripts/evaluate.py`.
+
+## Languages and brands
+
+The interface and the code are in English. The words that phishing emails use in other languages are data, in `hookhunter/data/phrases.json`. Brands and their real domains are in `hookhunter/data/brands.json`. Add a line to either file to extend the detection.
 
 ## How the verdict works
 
@@ -82,7 +86,7 @@ Each warning sign has a weight. The weights combine as `1 - (1 - w1)(1 - w2)...`
 
 - A pass for SPF, DKIM or DMARC never lowers the score, because many phishing emails pass all three.
 - The SPF, DKIM and DMARC results are read from the header added by the receiving server. They are not recomputed.
-- Domain age comes from the public registry (RDAP). Some endings, such as `.tn`, do not offer it, and then it is left out.
+- Domain age comes from the public registry (RDAP). Some country endings do not offer it, and then it is left out.
 - "Not checked" and "Unavailable" never count as safe.
 
 ## Security and privacy
