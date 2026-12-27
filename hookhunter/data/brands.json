@@ -1,0 +1,15 @@
+{
+  "amazon": ["amazon.com","amazon.fr","amazon.de","amazon.co.uk","amazon.es","amazon.it","amazon.ca","amazon.co.jp","amazon.com.br","amazon.in","amazonses.com","amazonaws.com"],
+  "apple": ["apple.com","icloud.com"], "icloud": ["icloud.com","apple.com"],
+  "microsoft": ["microsoft.com","microsoftonline.com","office.com","live.com","outlook.com","azure.com","sharepoint.com"],
+  "outlook": ["outlook.com","microsoft.com","live.com"], "office365": ["office.com","microsoft.com"], "onedrive": ["live.com","microsoft.com"],
+  "google": ["google.com","gmail.com","googlemail.com","youtube.com","goo.gl"], "gmail": ["google.com","gmail.com"],
+  "facebook": ["facebook.com","facebookmail.com","fb.com","meta.com"], "instagram": ["instagram.com","facebookmail.com"], "whatsapp": ["whatsapp.com","facebookmail.com"],
+  "netflix": ["netflix.com"], "spotify": ["spotify.com"], "paypal": ["paypal.com","paypal.fr","paypal.de","paypal-communication.com"],
+  "linkedin": ["linkedin.com"], "dropbox": ["dropbox.com","dropboxmail.com"], "docusign": ["docusign.com","docusign.net"], "adobe": ["adobe.com"],
+  "ebay": ["ebay.com","ebay.co.uk","ebay.de","ebay.fr"], "steam": ["steampowered.com","steamcommunity.com"], "telegram": ["telegram.org","t.me"],
+  "dhl": ["dhl.com","dhl.de","dhl.fr"], "fedex": ["fedex.com"], "ups": ["ups.com"], "usps": ["usps.com"], "chronopost": ["chronopost.fr"], "laposte": ["laposte.fr","laposte.net"], "colissimo": ["laposte.fr","colissimo.fr"],
+  "coinbase": ["coinbase.com"], "binance": ["binance.com"], "metamask": ["metamask.io"], "trustwallet": ["trustwallet.com"], "ledger": ["ledger.com"], "kraken": ["kraken.com"], "blockchain": ["blockchain.com"],
+  "chase": ["chase.com"], "wellsfargo": ["wellsfargo.com"], "bankofamerica": ["bankofamerica.com","bofa.com"], "citibank": ["citi.com","citibank.com"], "hsbc": ["hsbc.com","hsbc.co.uk"], "barclays": ["barclays.co.uk","barclays.com"], "santander": ["santander.com","santander.co.uk","santander.com.br"], "itau": ["itau.com.br"], "bradesco": ["bradesco.com.br"], "nubank": ["nubank.com.br"], "bnpparibas": ["bnpparibas.com","bnpparibas.net"], "creditagricole": ["credit-agricole.fr"], "labanquepostale": ["labanquepostale.fr"], "revolut": ["revolut.com"], "americanexpress": ["americanexpress.com","aexp.com"], "mastercard": ["mastercard.com"],
+  "ameli": ["ameli.fr"], "impots": ["impots.gouv.fr"], "antai": ["antai.gouv.fr"], "irs": ["irs.gov"], "orange": ["orange.fr","orange.com"], "ooredoo": ["ooredoo.tn","ooredoo.com"], "mcafee": ["mcafee.com"], "norton": ["norton.com"], "walmart": ["walmart.com"], "costco": ["costco.com"], "doctolib": ["doctolib.fr","doctolib.de"]
+}
