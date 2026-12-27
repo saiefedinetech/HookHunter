@@ -1,0 +1,66 @@
+{
+ "lures": {
+  "ar": [
+   "تنبيه من البريد التونسي",
+   "عزيزي الحريف، تم تعليق حسابك. يرجى تأكيد معلوماتك وإدخال الرقم السري خلال 24 ساعة."
+  ],
+  "fr": [
+   "Votre compte Netflix est suspendu",
+   "Votre compte Netflix est bloqué. Confirmez votre paiement pour le réactiver."
+  ],
+  "es": [
+   "BBVA: último aviso",
+   "Su cuenta BBVA ha sido bloqueada. Verifique sus datos ahora."
+  ],
+  "it": [
+   "Poste Italiane: conto sospeso",
+   "Il tuo conto è stato sospeso. Conferma i tuoi dati per riattivarlo."
+  ],
+  "de": [
+   "Sparkasse: Konto gesperrt",
+   "Ihr Konto wurde gesperrt. Bitte bestätigen Sie Ihre Daten bei der Sparkasse."
+  ],
+  "pt": [
+   "Último aviso",
+   "Sua conta foi bloqueada. Confirme seus dados agora."
+  ],
+  "pl": [
+   "Konto zablokowane",
+   "Twoje konto zostało zablokowane. Potwierdź swoje dane."
+  ],
+  "tr": [
+   "Son uyarı",
+   "Hesabınız askıya alındı. Kart bilgilerinizi doğrulayın."
+  ],
+  "ru": [
+   "Последнее предупреждение",
+   "Ваш аккаунт заблокирован. Подтвердите ваши данные."
+  ],
+  "nl": [
+   "Laatste herinnering",
+   "Uw rekening is geblokkeerd. Bevestig uw gegevens."
+  ]
+ },
+ "legitimate": [
+  [
+   "La Poste Tunisienne <info@poste.tn>",
+   "https://www.poste.tn/"
+  ],
+  [
+   "BBVA <info@bbva.es>",
+   "https://www.bbva.es/"
+  ],
+  [
+   "Royal Mail <no-reply@royalmail.com>",
+   "https://www.royalmail.com/"
+  ],
+  [
+   "Sparkasse <info@sparkasse.de>",
+   "https://www.sparkasse.de/"
+  ]
+ ],
+ "plain": [
+  "Société Générale",
+  "Привет мир"
+ ]
+}
