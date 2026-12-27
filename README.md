@@ -46,7 +46,7 @@ All are optional and set as environment variables. Without a key, the service sh
 |---|---|---|
 | `VT_API_KEY` | VirusTotal | Your VirusTotal profile, under API key |
 | `ABUSECH_AUTH_KEY` | MalwareBazaar | https://auth.abuse.ch |
-| `URLSCAN_API_KEY` | URLScan.io | Settings & API. Existing public scans can be searched without a key, at a lower limit |
+| `URLSCAN_API_KEY` | URLScan.io | Settings & API. Without a key, only the public tags of existing scans are used, not the verdict |
 | `PHISHTANK_APP_KEY` | PhishTank | Lookups work without a key, at a lower limit |
 | `SECRET_KEY` | Session cookies | Any long random value. Render generates it |
 | `GITHUB_URL`, `LINKEDIN_URL`, `AUTHOR_NAME` | Links in the interface | Change them if you publish a fork |
