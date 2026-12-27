@@ -1,6 +1,8 @@
 """Threat intelligence lookups. Files are looked up by hash only and never uploaded."""
 import base64
+import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 
 import requests
 
@@ -104,6 +106,29 @@ def malwarebazaar(sha256):
     if body.get("query_status") in ("hash_not_found", "no_results"):
         return _result("malwarebazaar", sha256, "not_found", "Not found")
     return _result("malwarebazaar", sha256, "error", f"Lookup refused ({body.get('query_status', 'unknown')})")
+
+
+def _registered(domain):
+    """Registration date of a domain from the public RDAP registry, or None. Some endings, such as .tn, have no RDAP."""
+    if not re.fullmatch(r"[a-z0-9.-]+\.[a-z0-9-]+", domain):
+        return None
+    try:
+        response = _get(f"https://rdap.org/domain/{domain}", headers={"Accept": "application/rdap+json"})
+        if response.status_code != 200:
+            return None
+        date = next(e["eventDate"] for e in response.json().get("events", []) if e.get("eventAction") == "registration")
+        return datetime.strptime(date[:10], "%Y-%m-%d").date()
+    except (requests.RequestException, StopIteration, KeyError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def domain_dates(domains):
+    """Registration dates for up to four domains, as {domain: date}."""
+    domains = list(dict.fromkeys(d for d in domains if d))[:4]
+    if not domains:
+        return {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return {d: when for d, when in zip(domains, pool.map(_registered, domains)) if when}
 
 
 def _safe(job):

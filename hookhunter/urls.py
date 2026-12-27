@@ -19,7 +19,10 @@ SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "ow.ly", "cutt
               "shorturl.at", "t.ly", "s.id", "tiny.cc", "buff.ly", "lnkd.in", "v.gd", "qrco.de", "l.ead.me"}
 RISKY_TLDS = {"click", "sbs", "cfd", "top", "xyz", "icu", "cyou", "buzz", "rest", "zip", "mov", "tk", "ml", "ga", "cf",
               "gq", "lat", "bond", "monster", "quest", "shop", "live", "site", "online", "website", "space", "fun",
-              "store", "beauty", "lol", "pw", "win", "work", "support", "vip", "ink"}
+              "store", "beauty", "lol", "pw", "win", "work", "support", "vip", "ink", "hair", "skin", "makeup", "autos", "boats", "homes", "mom", "cam", "bar", "su", "cc", "help"}
+FREE_HOSTS = ("web.core.windows.net", "cloudfunctions.net", "workers.dev", "pages.dev", "page.link", "storage.googleapis.com", "r2.dev",
+              "firebaseapp.com", "web.app", "netlify.app", "vercel.app", "github.io", "herokuapp.com", "bubbleapps.io", "weebly.com",
+              "wixsite.com", "glitch.me", "blogspot.com", "ipfs.io", "duckdns.org", "ddns.net", "translate.goog")
 LURE_WORDS = re.compile(r"(?<![a-z])(login|log-in|signin|sign-in|verif\w*|secure|account|update|confirm\w*|password|wallet|"
                         r"unlock|billing|invoice|payment|credito?|prestamos?|banca|bank|cliente|webscr|recover\w*)(?![a-z])")
 _URL = re.compile(r"https?://[^\s<>\"'\]\[(){}|\\^`]+", re.I)
@@ -85,13 +88,20 @@ def extract(html, text, limit=200):
 
 def brand_in(text):
     """Brand named in text, seen through look-alike characters, or None."""
-    text = skeleton(text)
+    # A capital I often stands in for a small l, as in “Iedger”.
+    text = skeleton(text) + " " + skeleton((text or "").replace("I", "l"))
     words = set(re.findall(r"[a-z0-9]+", text))
     joined = re.sub(r"[^a-z0-9]", "", text)
     for brand in BRANDS:
         if brand in words or (len(brand) >= 7 and brand in joined):
             return brand
-    return None
+    return next((v for k, v in _ARABIC.items() if k in text), None)
+
+
+# Names written in Arabic, after skeleton() has removed the hamzas.
+_ARABIC = {skeleton(k): v for k, v in {"البريد التونسي": "laposte", "أوريدو": "ooredoo", "اتصالات تونس": "tunisietelecom",
+                                       "التجاري بنك": "attijari", "بنك الأمان": "amenbank", "بنك الزيتونة": "banquezitouna",
+                                       "أمازون": "amazon", "نتفليكس": "netflix", "باي بال": "paypal"}.items()}
 
 
 def owns(brand, host):
@@ -133,8 +143,13 @@ def check(url, label=""):
     tld = split.suffix.rsplit(".", 1)[-1]
     if tld in RISKY_TLDS:
         findings.append((0.3, f"Top-level domain .{tld} is often abused"))
-    if split.is_private and not is_ip:
+    free = next((h for h in FREE_HOSTS if host == h or host.endswith("." + h)), None)
+    if free:
+        findings.append((0.35, f"Hosted on a free platform that anyone can use ({free})"))
+    elif split.is_private and not is_ip:
         findings.append((0.2, f"Hosted on a free or shared platform ({split.suffix})"))
+    if re.search(r"(^|\.)google\.[a-z.]+/(goto|url|amp/s)\b|(^|\.)bing\.com/ck/|(^|\.)linkedin\.com/(slink|redir)|(^|\.)youtube\.com/redirect", host + parts.path):
+        findings.append((0.4, "Uses a trusted site only as a redirect to hide the destination"))
     if split.subdomain.count(".") >= 3:
         findings.append((0.2, "Unusually deep subdomain chain"))
     if host.count("-") >= 3:

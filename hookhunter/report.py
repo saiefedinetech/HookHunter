@@ -132,6 +132,12 @@ def build_pdf(r):
              for s in r["intel_summary"]]
     flow.append(_table(rows, [40, 34, 104]))
 
+    if r.get("domains"):
+        rows = [["Domain", "Registered", "Age at the time"]]
+        rows += [[_cell(d["domain"].replace(".", "[.]")), _cell(d["registered"]), _cell(f"{d['age_days']:,} days", tone=RED if d["age_days"] < 31 else None)]
+                 for d in r["domains"]]
+        flow.append(KeepTogether([Paragraph("Domain age", HEAD), _table(rows, [98, 40, 40])]))
+
     if r["urls"]:
         flow.append(Paragraph(f"URLs ({len(r['urls'])})", HEAD))
         rows = [["Address", "Status", "Notes"]]

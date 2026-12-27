@@ -1,4 +1,5 @@
 """Reads .eml bytes. Attachments stay in memory: they are hashed and inspected, never opened or run."""
+import base64
 import hashlib
 import io
 import re
@@ -8,6 +9,7 @@ from email.utils import getaddresses, parseaddr
 
 from bs4 import BeautifulSoup
 
+from . import qr
 from .textutil import clean
 
 EXECUTABLE = {"exe", "scr", "com", "bat", "cmd", "ps1", "vbs", "vbe", "js", "jse", "wsf", "hta", "msi", "jar", "lnk", "pif",
@@ -155,6 +157,7 @@ def parse(raw):
         raise NotAnEmail("This file does not look like an email. Export the original message as .eml and try again.")
 
     html, text, attachments, depth = [], [], [], 0
+    qr_links, scanned = {}, 0
     for part in msg.walk():
         depth += 1
         if depth > 300:
@@ -178,13 +181,23 @@ def parse(raw):
             except LookupError:
                 body = data.decode("utf-8", "replace")
             (html if ctype == "text/html" else text).append(body)
-        elif filename or disposition == "attachment" or ctype.startswith(("application/", "audio/", "video/")):
+        elif filename or disposition == "attachment" or ctype.startswith(("image/", "application/", "audio/", "video/")):
             if not data:
                 continue
             name = clean(filename or "unnamed")[:200]
+            if scanned < 20 and (ctype.startswith("image/") or data.startswith(b"%PDF")):
+                scanned += 1
+                for link in qr.links(data):
+                    qr_links.setdefault(link, name)
             findings, links = ([], []) if inline_image else inspect_attachment(name, ctype, data)
             attachments.append({"name": name, "type": ctype, "size": len(data), "inline_image": bool(inline_image),
                                 "links": links, "findings": findings, **hashes(data)})
+    for image in re.findall(r"data:image/[a-z+]+;base64,([A-Za-z0-9+/=\s]{200,3000000})", "\n".join(html))[:10]:
+        try:
+            for link in qr.links(base64.b64decode(image)):
+                qr_links.setdefault(link, "image in the message")
+        except ValueError:
+            pass
     html, text = "\n".join(html)[:2_000_000], "\n".join(text)[:1_000_000]
     plain = text
     if html:
@@ -212,5 +225,5 @@ def parse(raw):
         "return_path": parseaddr(_header(msg, "Return-Path"))[1].lower(),
         "sender_ip": ip.group(1) if ip else "", "received": [clean(r)[:500] for r in received[:20]],
         "auth": auth, "auth_source": auth_source, "bulk": bool(_header(msg, "List-Unsubscribe") or _header(msg, "List-Id")),
-        "html": html, "text": plain, "attachments": attachments, "hashes": hashes(raw), "size": len(raw),
+        "qr_links": qr_links, "html": html, "text": plain, "attachments": attachments, "hashes": hashes(raw), "size": len(raw),
     }
