@@ -1,0 +1,53 @@
+{
+ "urgency": {
+  "fr": ["compte.{0,40}(suspendu|bloque|limite|desactive)", "derniere? (chance|rappel|avis)", "paiement.{0,30}(refuse|echoue)", "sous \\d+ ?h", "votre (carte|colis|dossier|abonnement).{0,60}(suspendu|bloque|expire|en attente|desactive|refuse)", "frais de (livraison|douane|port)", "impaye", "mise a jour obligatoire", "action requise"],
+  "de": ["letzte (chance|erinnerung|mahnung)", "konto.{0,40}(gesperrt|eingeschrankt|deaktiviert)", "zahlung.{0,30}(fehlgeschlagen|abgelehnt)"],
+  "nl": ["laatste (oproep|kans|herinnering)", "(rekening|account).{0,40}(geblokkeerd|opgeschort)"],
+  "es": ["ultimo aviso", "cuenta.{0,40}(bloquead|suspendid|restringid)", "pago.{0,30}(rechazado|fallido)"],
+  "pt": ["ultimo aviso", "atraso.{0,30}pagamento", "conta.{0,40}(bloquead|suspens)", "pontos.{0,40}(expir|venc)"],
+  "it": ["(conto|account).{0,40}(sospeso|bloccato|limitato)", "ultimo avviso", "pagamento.{0,30}(rifiutato|non riuscito)"],
+  "pl": ["(konto|karta).{0,40}(zablokowan|zawieszon)", "ostatnie ostrzezenie"],
+  "tr": ["hesab.{0,40}(askiya|kapatil|engellen|kisitlan)", "son uyari"],
+  "ru": ["(счет|аккаунт|карта).{0,40}(заблокирован|приостановлен)", "последнее предупреждение"],
+  "ar": ["(حسابك|بطاقتك|محفظتك|اشتراكك).{0,60}(تعليق|معلق|إيقاف|موقوف|حظر|محظور|تجميد|مجمد|انتهت|ستنتهي|إغلاق|غلق)", "(تعليق|إيقاف|حظر|تجميد|إغلاق|غلق).{0,30}(حسابك|بطاقتك|محفظتك|اشتراكك)", "خلال \\d+ ساع", "إجراء فوري", "إشعار نهائي", "آخر إنذار", "فشل.{0,30}الدفع", "رسوم (التوصيل|الجمارك)"]
+ },
+ "credential": {
+  "fr": ["(verifi|confirm|mettez a jour).{0,40}(compte|identite|paiement|coordonnees)", "(saisir|saisissez|entrez|communiquez|renseignez).{0,40}(mot de passe|code|carte|identifiants?)"],
+  "de": ["(bestatigen|aktualisieren).{0,40}(konto|daten|zahlung)"],
+  "nl": ["(bevestig|controleer|werk).{0,40}(rekening|gegevens|betaling)"],
+  "es": ["(verifique|confirme|actualice).{0,40}(cuenta|datos|pago)"],
+  "pt": ["(verifique|confirme|atualize).{0,40}(conta|dados|pago)"],
+  "it": ["(verifica|conferma|aggiorna).{0,40}(conto|dati|pagamento|identita)"],
+  "pl": ["(potwierdz|zaktualizuj|zweryfikuj).{0,40}(konto|dane|platnosc)"],
+  "tr": ["(hesab|kart|kimlik).{0,40}(dogrula|guncelle|onayla)"],
+  "ru": ["(подтвердите|обновите|проверьте).{0,40}(счет|аккаунт|данные|карт)"],
+  "ar": ["(تأكيد|أكد|تحديث|حدث|تحقق من|أدخل|إدخال).{0,40}(حسابك|معلوماتك|بياناتك|هويتك|كلمة السر|كلمة المرور|الرقم السري|بطاقتك)"]
+ },
+ "reward": {
+  "fr": ["vous avez gagne", "heritage", "votre cadeau", "\\bvous avez ete (selectionne|tire)", "recevoir votre (cadeau|remboursement)"],
+  "de": ["erbe\\b", "erbenberechtig", "gewonnen", "exklusives? .{0,30}(set|geschenk)", "gewinne (jetzt|ein)"],
+  "nl": ["gratis (spins|cadeau)"],
+  "es": ["premio", "ha ganado"],
+  "pt": ["premio", "voce ganhou"],
+  "it": ["hai vinto", "premio"],
+  "pl": ["wygrales", "wygralas", "nagroda"],
+  "tr": ["kazandiniz", "hediye kazan"],
+  "ru": ["вы выиграли", "ваш приз"],
+  "ar": ["مبروك.{0,60}(ربحت|فزت|جائزة|هدية)", "(ربحت|فزت) ", "استلم.{0,20}(جائزتك|هديتك)", "هدية مجانية"],
+  "ar-latin": ["mabrouk.{0,60}(rba7|rbe7|cadeau|kado)"]
+ },
+ "renewal": {
+  "fr": ["\\babonnement\\b.{0,80}\\b(renouvel\\w*|active|confirme|preleve\\w*|debite\\w*)\\b"],
+  "it": ["\\babbonamento\\b.{0,80}\\b(rinnov\\w*|addebit\\w*)"],
+  "es": ["\\bsuscripcion\\b.{0,80}\\b(renov\\w*|cobr\\w*)"]
+ },
+ "gambling": {
+  "de": ["\\bfreispiele\\b"]
+ },
+ "url": {
+  "es": ["creditos?", "prestamos?", "banca", "cliente"],
+  "pt": ["credito", "banco"],
+  "fr": ["connexion", "paiement"],
+  "de": ["anmelden", "konto"]
+ }
+}
