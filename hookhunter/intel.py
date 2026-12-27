@@ -49,7 +49,8 @@ def urlscan(url):
     """Finds an existing public scan. Nothing is submitted, because submissions can expose private links."""
     headers = {"api-key": config.URLSCAN_API_KEY} if config.URLSCAN_API_KEY else {}
     quoted = url.replace("\\", "\\\\").replace('"', '\\"')
-    response = _get("https://urlscan.io/api/v1/search/", headers=headers,
+    slow = max(config.LOOKUP_TIMEOUT, 20)  # searches often take 10 seconds
+    response = _get("https://urlscan.io/api/v1/search/", headers=headers, timeout=slow,
                     params={"q": f'page.url:"{quoted}" OR task.url:"{quoted}"', "size": 1})
     if response.status_code == 429:
         return _result("urlscan", url, "error", "Request limit reached")
@@ -58,12 +59,18 @@ def urlscan(url):
     if not hits:
         return _result("urlscan", url, "not_found", "No existing scan")
     scan_id = hits[0].get("_id") or hits[0]["task"]["uuid"]
-    response = _get(f"https://urlscan.io/api/v1/result/{scan_id}/", headers=headers)
-    response.raise_for_status()
+    page = f"https://urlscan.io/result/{scan_id}/"
+    response = _get(f"https://urlscan.io/api/v1/result/{scan_id}/", headers=headers, timeout=slow) if headers else None
+    if response is None or response.status_code != 200:
+        # The verdict needs an API key. The tags set by the person who submitted the scan are public.
+        tags = {str(t).lower() for t in (hits[0].get("task") or {}).get("tags") or []}
+        if tags & {"phishing", "malicious", "malware", "scam"}:
+            return _result("urlscan", url, "suspicious", "Suspicious: tagged as phishing or malware", page)
+        return _result("urlscan", url, "error", "Scan found, but its verdict needs an API key", page)
     overall = (response.json().get("verdicts") or {}).get("overall") or {}
     status = "malicious" if overall.get("malicious") else "suspicious" if (overall.get("score") or 0) > 0 else "clean"
     text = {"malicious": "Malicious", "suspicious": "Suspicious", "clean": "No threat found"}[status]
-    return _result("urlscan", url, status, text, f"https://urlscan.io/result/{scan_id}/")
+    return _result("urlscan", url, status, text, page)
 
 
 def phishtank(url):
