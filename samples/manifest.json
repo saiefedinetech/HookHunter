@@ -1,0 +1,72 @@
+[
+ {
+  "type": "phishtank",
+  "phish_id": 9581204,
+  "url": "https://www.xn--bestchnge-b3a.com",
+  "submitted": "27 December 2026",
+  "checked": "27 December 2026",
+  "slug": "lookalike-exchange-domain"
+ },
+ {
+  "type": "phishtank",
+  "phish_id": 9581084,
+  "url": "https://ipko.netlify.app/",
+  "submitted": "26 December 2026",
+  "checked": "27 December 2026",
+  "slug": "bank-page-on-netlify"
+ },
+ {
+  "type": "phishtank",
+  "phish_id": 9580512,
+  "url": "https://vehicularampliiamos.sbs/",
+  "submitted": "24 December 2026",
+  "checked": "27 December 2026",
+  "slug": "vehicle-loan-lure"
+ },
+ {
+  "type": "phishtank",
+  "phish_id": 9580496,
+  "url": "https://empiezatucredi.viazonapersonal.sbs/",
+  "submitted": "24 December 2026",
+  "checked": "27 December 2026",
+  "slug": "credit-offer-lure"
+ },
+ {
+  "type": "phishtank",
+  "phish_id": 9580178,
+  "url": "https://registropersonalbcp.site/",
+  "submitted": "23 December 2026",
+  "checked": "27 December 2026",
+  "slug": "bank-registration-lure"
+ },
+ {
+  "type": "email",
+  "file": "sample-13926.eml",
+  "sha256": "d4651e3eb62b4b8c3fd6c7e6fafca9d7f9ce17a312de3828fb44506c80da34f8",
+  "slug": "coinbase-phone-change"
+ },
+ {
+  "type": "email",
+  "file": "sample-3780.eml",
+  "sha256": "256925199afeab40d9cbdf11ebe14b86ace2928f9f8e5fe51e463ecde990528a",
+  "slug": "prime-payment-declined-pdf"
+ },
+ {
+  "type": "email",
+  "file": "sample-14153.eml",
+  "sha256": "2931e3ba551614a05b3c599542d75eb60883d25b2aba926dff216f8b0a5232a4",
+  "slug": "cloud-account-locked"
+ },
+ {
+  "type": "email",
+  "file": "sample-14182.eml",
+  "sha256": "13202411138ba222a61f285397d31c25cfcaad389555f899d934b9aef4d41f83",
+  "slug": "prime-abonnement-fr"
+ },
+ {
+  "type": "email",
+  "file": "sample-3540.eml",
+  "sha256": "c2d0c1f1a08f8fd62042b69ea38130e02160d1ac4f08f0eabed3d3c5fe7be9b3",
+  "slug": "tax-refund-pdf"
+ }
+]
