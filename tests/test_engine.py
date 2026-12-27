@@ -1,7 +1,9 @@
 import base64
 import io
+import json
 import zipfile
 from email.message import EmailMessage
+from pathlib import Path
 
 import pytest
 
@@ -9,6 +11,8 @@ from hookhunter import config, intel, parser, urls
 from hookhunter.analyzer import analyze_email, analyze_url
 from hookhunter.report import build_pdf
 from hookhunter.textutil import defang, has_disguise, skeleton
+
+MESSAGES = json.loads((Path(__file__).parent / "data" / "messages.json").read_text("utf-8"))
 
 
 def make(sender="Alice <alice@example.com>", subject="Lunch", text="See you at noon.", html=None, auth=None, files=()):
@@ -81,7 +85,7 @@ def test_broken_mail_does_not_crash(raw):
 
 def test_lookalikes():
     assert skeleton("С\U000e0144оіnbа\U000e0144sе") == "coinbase" and has_disguise("Соіnbase")
-    assert not has_disguise("Société Générale") and not has_disguise("Привет мир") and not has_disguise("❤️ Anna")
+    assert all(not has_disguise(x) for x in MESSAGES["plain"]) and not has_disguise("❤️ Anna")
 
 
 @pytest.mark.parametrize("url,text", [("http://1.2.3.4/login", "raw IP"), ("https://google.com@evil.com/", "@ sign"),
@@ -187,19 +191,17 @@ def test_new_domain_raises_the_score(monkeypatch, age, weight):
     build_pdf(r)
 
 
-@pytest.mark.parametrize("subject,text", [
-    ("تنبيه من البريد التونسي", "عزيزي الحريف، تم تعليق حسابك. يرجى تأكيد معلوماتك وإدخال الرقم السري خلال 24 ساعة."),
-    ("La Poste Tunisienne: votre carte D17 est suspendue", "Votre compte D17 est bloqué. Saisissez votre code de carte D17 pour le réactiver."),
-    ("Ooredoo", "Mabrouk! rba7t cadeau men Ooredoo. Confirmez votre compte Ooredoo avant ce soir.")])
-def test_tunisian_lures(subject, text):
-    r = analyze_email(make("Service Client <info@mail-alerte.top>", subject, text + " https://poste-d17.top/verif"), online=False)
-    assert r["verdict"] == "Phishing"
+@pytest.mark.parametrize("language", MESSAGES["lures"])
+def test_lures_in_other_languages(language):
+    subject, text = MESSAGES["lures"][language]
+    r = analyze_email(make("Customer Service <info@mail-alert.top>", subject, text + " https://account-check.top/verify"), online=False)
+    labels = " ".join(f["message"] for f in r["findings"])
+    assert r["verdict"] == "Phishing" and "Pressure or threat" in labels and "Asks for account" in labels
 
 
-def test_real_tunisian_senders_are_low_risk():
-    for sender, text in (("La Poste Tunisienne <info@poste.tn>", "Votre relevé D17 est disponible. https://www.poste.tn/"),
-                         ("BIAT <contact@biat.com.tn>", "Votre relevé BIAT est disponible. https://www.biat.com.tn/")):
-        assert analyze_email(make(sender, "Relevé mensuel", text), online=False)["verdict"] == "Low risk"
+@pytest.mark.parametrize("sender,link", MESSAGES["legitimate"])
+def test_real_brand_senders_are_low_risk(sender, link):
+    assert analyze_email(make(sender, "Monthly statement", "Your statement is available. " + link), online=False)["verdict"] == "Low risk"
 
 
 def test_brand_in_text_and_free_address():
