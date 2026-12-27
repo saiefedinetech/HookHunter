@@ -139,6 +139,16 @@ def test_lookups_drive_the_verdict(monkeypatch):
     assert r["verdict"] == "Phishing" and r["url_counts"]["malicious"] == r["attachment_counts"]["malicious"] == 1
 
 
+def test_urlscan_without_key_uses_public_tags(monkeypatch):
+    monkeypatch.setattr(config, "URLSCAN_API_KEY", "")
+    for tags, status in ((["phishing"], "suspicious"), ([], "error")):
+        fake_api(monkeypatch, search=Fake({"results": [{"_id": "x", "task": {"tags": tags}}]}))
+        assert intel.urlscan("https://a.example/")["status"] == status
+    monkeypatch.setattr(config, "URLSCAN_API_KEY", "k")
+    fake_api(monkeypatch, search=Fake({"results": [{"_id": "x"}]}), result=Fake({"verdicts": {"overall": {"malicious": True}}}))
+    assert intel.urlscan("https://a.example/")["status"] == "malicious"
+
+
 def test_failed_lookup_is_never_shown_as_safe(monkeypatch):
     fake_api(monkeypatch, virustotal=Fake({}, 500), urlscan=Fake({}, 429), phishtank=Fake({}, 509), abuse=Fake({"query_status": "unknown_auth_key"}))
     r = analyze_url("https://example.com/")
