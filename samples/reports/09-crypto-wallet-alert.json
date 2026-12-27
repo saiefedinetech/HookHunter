@@ -1,0 +1,147 @@
+{
+ "id": "1b5a7e7730b9ad3695ecccf3bface949",
+ "kind": "email",
+ "name": "sample-3380.eml",
+ "version": "1.2.0",
+ "created": "2026-12-27 14:34 UTC",
+ "domains": [],
+ "email": {
+  "from_name": "TrustWallet APP",
+  "from_address": "trustshallet-arr@email.salonized.com",
+  "from": "TrustWallet APP <trustshallet-arr@email.salonized.com>",
+  "to": "phishing@pot",
+  "subject": "URGENT: Security Compromised - IMMEDIATE ACTION REQUIRED",
+  "date": "Sun, 26 Nov 2023 04:46:31 +0000",
+  "message_id": "<20231126044631.c9e625ddda9fc08e@email.salonized.com>",
+  "reply_to": [
+   "contactvexnova@gmail.com"
+  ],
+  "return_path": "",
+  "sender_ip": "69.72.41.27",
+  "received": [
+   "from SJ1P223MB0460.NAMP223.PROD.OUTLOOK.COM (2603:10b6:a03:45d::19) by LV3P223MB0968.NAMP223.PROD.OUTLOOK.COM with HTTPS; Sun, 26 Nov 2023 04:46:34 +0000",
+   "from GV3P280CA0071.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:a::6) by SJ1P223MB0460.NAMP223.PROD.OUTLOOK.COM (2603:10b6:a03:45d::19) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7025.25; Sun, 26 Nov 2023 04:46:33 +0000",
+   "from HE1EUR04FT051.eop-eur04.prod.protection.outlook.com (2603:10a6:150:a:cafe::97) by GV3P280CA0071.outlook.office365.com (2603:10a6:150:a::6) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7025.26 via Frontend Transport; Sun, 26 Nov 2023 04:46:31 +0000",
+   "from m41-27.mailgun.net (69.72.41.27) by HE1EUR04FT051.mail.protection.outlook.com (10.152.27.40) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6954.38 via Frontend Transport; Sun, 26 Nov 2023 04:46:31 +0000",
+   "from <unknown> (<unknown> []) by 3e8dcdb3b88a with HTTP id 6562cda77ebf7fac42999d8e; Sun, 26 Nov 2023 04:46:31 GMT"
+  ],
+  "auth": {
+   "spf": {
+    "result": "pass",
+    "detail": "(sender IP is 69.72.41.27) smtp.mailfrom=email.salonized.com",
+    "state": "pass"
+   },
+   "dkim": {
+    "result": "pass",
+    "detail": "(signature was verified) header.d=email.salonized.com",
+    "state": "pass"
+   },
+   "dmarc": {
+    "result": "pass",
+    "detail": "action=none header.from=email.salonized.com",
+    "state": "pass"
+   }
+  },
+  "auth_source": "Authentication-Results",
+  "bulk": true,
+  "size": 15423,
+  "preview": "Please use a HTML enabled email client to view this message. Dear TrustWallet user, We regret to inform you that due to an unprecedented series of security breaches, the security of your TrustWallet is compromised. Your funds are currently at risk. To protect your assets, we require immediate action from your end. Under our enhanced security policy, all users must prove the legitimate origin of their funds. Unverified wallet in the next few hours will face severe measures, including the freezing of your wallet and the blocking of all your assets. Do not take this notification lightly. The futu"
+ },
+ "urls": [
+  {
+   "url": "https://url3875.outgrowmail.app/ls/click?upn=zLhiOfSI-2BxKeDttrkj5NvwTmnLmF6IjKGG9t3dse31pQ0cZv8HOLxL1rYOVnz8fgLYGNlreBbRjDDxq0ZJFCB9rL0uc-2FF2-2FsuqqhX5J2GJMP8DtYZlmwibxxEgmObOlXg5cQFw-2F84BtFlN6-2FGg6jpNq7Ltf4R-2BzT631XCc8lXK9mAyasTWgWZXccVkfyBz3qcPt9qb6v3z-2FyZzrwlcMneQGqgHRU6-2Bp1ypHZ5qLV8ZK3U7IPgC4fTagL-2F-2F-2F74oYr54dP27VUn4MvyAJ2u97LBdmI8n83DwDtP1OVxlttheE7PzMR3FUDKDOMw8xiaIklhnlZU7FYtfm1jnRtXGwrJw-3D-3D4uhk_LRmZwZTIHdvEbXw2vhgkxoKvU8eNingOpFq4zLf4YxG5DD2ZxB1vQJmtsoHuZgIJaWw9j7RDuVDzO6svjUbwK0mC67X-2F0b8JHxbmCfD1DP6fOfRLs7BhfAhKxpvlTt22unuVjihhkqXN9BxuHJGwbS-2Fky3m87wzazu2iL32Qm50OFKHiNzpHjB6KImkwlfDtzNl4hAa4Oj-2BjIWSnOdGeUaX-2Fva0tBbBpNnn2SGYv2Oc-3D",
+   "defanged": "hxxps://url3875[.]outgrowmail[.]app/ls/click?upn=zLhiOfSI-2BxKeDttrkj5NvwTmnLmF6IjKGG9t3dse31pQ0cZv8HOLxL1rYOVnz8fgLYGNlreBbRjDDxq0ZJFCB9rL0uc-2FF2-2FsuqqhX5J2GJMP8DtYZlmwibxxEgmObOlXg5cQFw-2F84BtFlN6-2FGg6jpNq7Ltf4R-2BzT631XCc8lXK9mAyasTWgWZXccVkfyBz3qcPt9qb6v3z-2FyZzrwlcMneQGqgHRU6-2Bp1ypHZ5qLV8ZK3U7IPgC4fTagL-2F-2F-2F74oYr54dP27VUn4MvyAJ2u97LBdmI8n83DwDtP1OVxlttheE7PzMR3FUDKDOMw8xiaIklhnlZU7FYtfm1jnRtXGwrJw-3D-3D4uhk_LRmZwZTIHdvEbXw2vhgkxoKvU8eNingOpFq4zLf4YxG5DD2ZxB1vQJmtsoHuZgIJaWw9j7RDuVDzO6svjUbwK0mC67X-2F0b8JHxbmCfD1DP6fOfRLs7BhfAhKxpvlTt22unuVjihhkqXN9BxuHJGwbS-2Fky3m87wzazu2iL32Qm50OFKHiNzpHjB6KImkwlfDtzNl4hAa4Oj-2BjIWSnOdGeUaX-2Fva0tBbBpNnn2SGYv2Oc-3D",
+   "host": "url3875.outgrowmail.app",
+   "domain": "outgrowmail.app",
+   "text": "Verify and secure",
+   "score": 0.0,
+   "status": "clean",
+   "findings": []
+  }
+ ],
+ "attachments": [
+  {
+   "name": "Appointment.ics",
+   "type": "text/calendar",
+   "size": 691,
+   "inline_image": false,
+   "findings": [],
+   "md5": "6a6b994d61a1216210c74f2934c43766",
+   "sha1": "badd9ba4efb3b9080989faa1106b774110d1a9f4",
+   "sha256": "94edee81aa73c10a7e1297dd0d9cfa4edfb70e66b52d09fa5eed3395b57aa9db",
+   "score": 0.0,
+   "status": "clean"
+  }
+ ],
+ "hashes": {
+  "md5": "33cf186bba804a8867388495ee4538a4",
+  "sha1": "7ffd1b4ed695c0a0ce99b5c88381bbd17b9ea582",
+  "sha256": "d0c37da4930aca9a652bc8b9d760e375a319493e6494f5d769557870e6845c14"
+ },
+ "score": 0.7536,
+ "heuristic_score": 0.7536,
+ "verdict": "Phishing",
+ "confidence": 75.4,
+ "findings": [
+  {
+   "weight": 0.6,
+   "category": "Sender",
+   "message": "Sender name says “trustwallet” but the address is at email.salonized.com"
+  },
+  {
+   "weight": 0.3,
+   "category": "Content",
+   "message": "Pressure or threat: “urgent”"
+  },
+  {
+   "weight": 0.12,
+   "category": "Sender",
+   "message": "Replies go to another domain (contactvexnova@gmail.com)"
+  }
+ ],
+ "intel": [],
+ "intel_summary": [
+  {
+   "service": "virustotal",
+   "label": "VirusTotal",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "urlscan",
+   "label": "URLScan.io",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "phishtank",
+   "label": "PhishTank",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  },
+  {
+   "service": "malwarebazaar",
+   "label": "MalwareBazaar",
+   "status": "skipped",
+   "summary": "Not checked for this sample",
+   "link": ""
+  }
+ ],
+ "url_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "attachment_counts": {
+  "malicious": 0,
+  "suspicious": 0,
+  "clean": 1
+ },
+ "source": {
+  "text": "Real phishing email from the phishing_pot corpus (sample-3380.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-3380.eml"
+ }
+}

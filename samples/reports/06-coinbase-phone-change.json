@@ -1,68 +1,98 @@
 {
- "id": "93cc949609fd06398655547abe1057d7",
+ "id": "f5199e02634671f36c1a5befdb48d4d0",
  "kind": "email",
- "name": "sample-13926.eml",
- "version": "1.1.0",
- "created": "2026-12-27 14:18 UTC",
+ "name": "sample-11020.eml",
+ "version": "1.2.0",
+ "created": "2026-12-27 14:34 UTC",
  "domains": [],
  "email": {
-  "from_name": "Сoіnbasе Customer Assistance",
-  "from_address": "bm@alnakhbalawali.ly",
-  "from": "Сoіnbasе Customer Assistance <bm@alnakhbalawali.ly>",
+  "from_name": "Соіnbasе Account Services",
+  "from_address": "cz@shaplamart.com.bd",
+  "from": "Соіnbasе Account Services <cz@shaplamart.com.bd>",
   "to": "You",
-  "subject": "Security Notice: Phone Number Change Detected on Your Account",
-  "date": "Tue, 10 Nov 2026 20:14:54 +0000",
-  "message_id": "<tAv4B3mpb43YH2pgTqS9@SERVER12A>",
+  "subject": "Confirmation of Phone Number Change Request. Mail#4398472084",
+  "date": "Wed, 17 Jun 2026 16:34:42 +0000",
+  "message_id": "<J4cuiIn8VEir3edV4fiBFEDENJTv4GL5h97GyX291M4.naFJKTpEOhNt@notifications.google.com>",
   "reply_to": [],
-  "return_path": "bm@alnakhbalawali.ly",
-  "sender_ip": "74.125.227.131",
+  "return_path": "cz@shaplamart.com.bd",
+  "sender_ip": "209.85.221.65",
   "received": [
-   "from CY5PR10MB6071.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Tue, 10 Nov 2026 20:15:02 +0000",
-   "from CH0PR03CA0243.namprd03.prod.outlook.com (2603:10b6:610:e5::8) by CY5PR10MB6071.namprd10.prod.outlook.com (2603:10b6:930:39::12) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.615.8; Tue, 10 Nov 2026 20:14:59 +0000",
-   "from CH2PEPF00000140.namprd02.prod.outlook.com (2603:10b6:610:e5:cafe::2b) by CH0PR03CA0243.outlook.office365.com (2603:10b6:610:e5::8) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Tue, 10 Nov 2026 20:14:57 +0000",
-   "from mail-pj2-f3.google.com (74.125.227.131) by CH2PEPF00000140.mail.protection.outlook.com (10.167.244.72) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.4 via Frontend Transport; Tue, 10 Nov 2026 20:14:57 +0000",
-   "by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3ada6c66964so773759a91.0 for <phishing@pot>; Tue, 10 Nov 2026 12:14:57 -0800 (PST)",
-   "from EC2AMAZ-E0PBTD5 ([2600:1f14:2853:2d00:3fa0:88f8:bb54:750b]) by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b181b9419bsm264551a91.0.2026.11.10.12.14.55 (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Tue, 10 Nov 2026 12:14:55 -0800 (PST)"
+   "from CYYPR10MB7625.namprd10.prod.outlook.com (2603:10b6:930:c0::15) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Wed, 17 Jun 2026 16:34:50 +0000",
+   "from CH5PR05CA0005.namprd05.prod.outlook.com (2603:10b6:610:1f0::6) by CYYPR10MB7625.namprd10.prod.outlook.com (2603:10b6:930:c0::15) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.139.11; Wed, 17 Jun 2026 16:34:46 +0000",
+   "from DS3PEPF000099E2.namprd04.prod.outlook.com (2603:10b6:610:1f0:cafe::96) by CH5PR05CA0005.outlook.office365.com (2603:10b6:610:1f0::6) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.139.12 via Frontend Transport; Wed, 17 Jun 2026 16:34:46 +0000",
+   "from mail-wr1-f65.google.com (209.85.221.65) by DS3PEPF000099E2.mail.protection.outlook.com (10.167.17.201) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.139.8 via Frontend Transport; Wed, 17 Jun 2026 16:34:46 +0000",
+   "by mail-wr1-f65.google.com with SMTP id ffacd0b85a97d-4629051c9d1so8261f8f.2 for <phishing@pot>; Wed, 17 Jun 2026 09:34:46 -0700 (PDT)",
+   "from EC2AMAZ-4SIOLI1 (ec2-13-41-73-158.eu-west-2.compute.amazonaws.com. [13.41.73.158]) by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4606f26393asm58348951f8f.5.2026.06.17.09.34.42 (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Wed, 17 Jun 2026 09:34:43 -0700 (PDT)"
   ],
   "auth": {
    "spf": {
     "result": "pass",
-    "detail": "(sender IP is 74.125.227.131) smtp.mailfrom=alnakhbalawali.ly",
+    "detail": "(sender IP is 209.85.221.65) smtp.mailfrom=shaplamart.com.bd",
     "state": "pass"
    },
    "dkim": {
     "result": "pass",
-    "detail": "(signature was verified) header.d=alnakhbalawali.ly",
+    "detail": "(signature was verified) header.d=shaplamart.com.bd",
     "state": "pass"
    },
    "dmarc": {
     "result": "pass",
-    "detail": "action=none header.from=alnakhbalawali.ly",
+    "detail": "action=none header.from=shaplamart.com.bd",
     "state": "pass"
    }
   },
   "auth_source": "Authentication-Results",
   "bulk": false,
-  "size": 242939,
-  "preview": "Hi there, We noticed a request to modify your registered phone number. Fоr уоur rеfеrеnсе, thе rеquеѕt dеtаіlѕ аrе lіѕtеd bеlоw: * Ѕtаtuѕ: Реndіng Rеvіеw * Nеw Рhоnе Numbеr: +1 XXX XXX-4834 * Rеquеѕt Dаtе: Tue, November 10, 2026 Іf уоu ѕubmіttеd іt, thеrе'ѕ nоthіng уоu nееd tо dо rіght nоw. Ԝе'll lеt уоu knоw оnсе thе rеvіеw іѕ соmрlеtе. Іf уоu dоn't rесоgnіzе thіѕ rеquеѕt, рlеаѕе саll оur ѕuрроrt tеаm аt +1 866 237-7918 <tel:+18662377918> . Thank you, Account Management Team Buenas Sra. Elizabeth Si correcto pero necesito que usted me confirme si desea la devolución a cuenta de Dell y así nos"
+  "size": 179333,
+  "preview": "Good morning Meghan. I was schedule for digital interview on Wed, June 17, 2026 Am after a long waiting no one was appeared to take my interview so could you please schedule my interview I already completed video recorded interview . Thanks for reaching out ID:HHOa9C8uiJbk26cJtmvlBiak7SV5830F2WiaLL8Wdm0-5379d04e4927bb2abae7dd95bd70ad01 Gonzales Lopez (Adan's and Omar's) Account Activity Phone Number Change Request Dear Valued Member, A request to update the phone number on your account has been received. Please take a moment to review the details below. New Number +1 (628) XXX-XX71 Status Pend"
  },
  "urls": [
   {
-   "url": "https://mxwsiv.alnakhbalawali.ly/soporte",
-   "defanged": "hxxps://mxwsiv[.]alnakhbalawali[.]ly/soporte",
-   "host": "mxwsiv.alnakhbalawali.ly",
-   "domain": "alnakhbalawali.ly",
-   "text": "www.alnakhbalawali.ly/soporte",
+   "url": "http://www.shaplamart.com.bd/",
+   "defanged": "hxxp://www[.]shaplamart[.]com[.]bd/",
+   "host": "www.shaplamart.com.bd",
+   "domain": "shaplamart.com.bd",
+   "text": "www.shaplamart.com.bd",
+   "score": 0.1,
+   "status": "clean",
+   "findings": [
+    {
+     "weight": 0.1,
+     "message": "Not encrypted (http)"
+    }
+   ]
+  },
+  {
+   "url": "http://www.facebook.com/uprezod",
+   "defanged": "hxxp://www[.]facebook[.]com/uprezod",
+   "host": "www.facebook.com",
+   "domain": "facebook.com",
+   "text": "www. facebook.com /uprezod",
+   "score": 0.1,
+   "status": "clean",
+   "findings": [
+    {
+     "weight": 0.1,
+     "message": "Not encrypted (http)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shaplamart.com.bd/Gallery/2020/SHA-Seniors-/n-6sAD52a",
+   "defanged": "hxxps://www[.]shaplamart[.]com[.]bd/Gallery/2020/SHA-Seniors-/n-6sAD52a",
+   "host": "www.shaplamart.com.bd",
+   "domain": "shaplamart.com.bd",
+   "text": "https://www.shaplamart.com.bd/Gallery/2020/SHA-Seniors-/n-6sAD52a",
    "score": 0.0,
    "status": "clean",
    "findings": []
   },
   {
-   "url": "https://mxwsiv.alnakhbalawali.ly/estadopedido",
-   "defanged": "hxxps://mxwsiv[.]alnakhbalawali[.]ly/estadopedido",
-   "host": "mxwsiv.alnakhbalawali.ly",
-   "domain": "alnakhbalawali.ly",
-   "text": "www.alnakhbalawali.ly/estadopedido",
+   "url": "https://shaplamart.com.bd/search?q=uprezod",
+   "defanged": "hxxps://shaplamart[.]com[.]bd/search?q=uprezod",
+   "host": "shaplamart.com.bd",
+   "domain": "shaplamart.com.bd",
+   "text": "",
    "score": 0.0,
    "status": "clean",
    "findings": []
@@ -70,47 +100,88 @@
  ],
  "attachments": [
   {
-   "name": "ATT000001",
-   "type": "application/octet-stream",
-   "size": 160416,
+   "name": "ATT00005",
+   "type": "application/octet-toppay",
+   "size": 94651,
    "inline_image": false,
    "findings": [],
-   "md5": "63d6c86bbb47a4cef6cfb1d2a634d953",
-   "sha1": "8a141f5c03d8c9273898f0395818060be0f7367a",
-   "sha256": "c627014b483aa8b77fc8252de937ec2ee1130af19837fb6c03bf8d3afd0193d0",
+   "md5": "0b06e50b0bcdc6f939efc3dda425bffa",
+   "sha1": "6a355d143e57c6f5654c0cd2ced06a8b4f8c9846",
+   "sha256": "33d248162d2d294bf5f4eaa94579fdfaefd7413ea2d42adabf5e7494bd8e9df9",
+   "score": 0.0,
+   "status": "clean"
+  },
+  {
+   "name": "ATT00002",
+   "type": "application/octet-toppay",
+   "size": 5257,
+   "inline_image": false,
+   "findings": [],
+   "md5": "9140836e325313e0cf23c390a4977d6e",
+   "sha1": "ee0bba171beb32a2a29bcc7abd10a36e00addea6",
+   "sha256": "2af845a819adef517cc2ae7ddd0059b17aaccc2518dc4f8d212e7987d3dfaf99",
+   "score": 0.0,
+   "status": "clean"
+  },
+  {
+   "name": "ATT00003",
+   "type": "application/octet-toppay",
+   "size": 3749,
+   "inline_image": false,
+   "findings": [],
+   "md5": "7282bcfac252580004b9d0d0db4db4b6",
+   "sha1": "a306d15d93d61f2419c6ec45e91bd94932e01cba",
+   "sha256": "37901c12155e4043843de3c1f93b894bd0339282c6e4337d34b7044bab71e475",
+   "score": 0.0,
+   "status": "clean"
+  },
+  {
+   "name": "ATT00004",
+   "type": "application/octet-toppay",
+   "size": 4627,
+   "inline_image": false,
+   "findings": [],
+   "md5": "668dd0889e8e5ca1ced3b4ee6f21c819",
+   "sha1": "8bd0280c88a5518b6c4e51335f55d4ee55a82027",
+   "sha256": "2a5224bdaa9e2d3b7998c6c9a494344fd241121ff2da36c41530b59366b7d8b9",
    "score": 0.0,
    "status": "clean"
   }
  ],
  "hashes": {
-  "md5": "18be80252a52561b1c2b9dece6be9b64",
-  "sha1": "9894b656d72ef926cc0102ae854538b7f968961e",
-  "sha256": "d4651e3eb62b4b8c3fd6c7e6fafca9d7f9ce17a312de3828fb44506c80da34f8"
+  "md5": "163e734f30dbf3915b4fae5a4934b4d9",
+  "sha1": "c88ab0bccfb0eefe654db8ab03ec13d63edb104d",
+  "sha256": "54133c4cb3a04cb4186f6b2965fbbd83418a1daed0322a42ac4d1069e73e27a2"
  },
- "score": 0.9055,
- "heuristic_score": 0.9055,
+ "score": 0.9126,
+ "heuristic_score": 0.9126,
  "verdict": "Phishing",
- "confidence": 90.5,
+ "confidence": 91.3,
  "findings": [
   {
    "weight": 0.65,
    "category": "Sender",
-   "message": "Sender name uses hidden or look-alike characters to imitate “coinbase customer assistance”"
+   "message": "Sender name uses hidden or look-alike characters to imitate “coinbase account services”"
   },
   {
    "weight": 0.6,
    "category": "Sender",
-   "message": "Sender name says “coinbase” but the address is at alnakhbalawali.ly"
+   "message": "Sender name says “coinbase” but the address is at shaplamart.com.bd"
   },
   {
    "weight": 0.25,
    "category": "Content",
-   "message": "Asks for account or payment details: “confirme si desea la devolucion a cuenta”"
+   "message": "Asks for account or payment details: “update the phone number on your account”"
   },
   {
    "weight": 0.1,
    "category": "Sender",
    "message": "No visible recipient"
+  },
+  {
+   "weight": 0.075,
+   "category": "URL",
+   "message": "Not encrypted (http) — www[.]shaplamart[.]com[.]bd"
   }
  ],
  "intel": [],
@@ -147,15 +218,15 @@
  "url_counts": {
   "malicious": 0,
   "suspicious": 0,
-  "clean": 2
+  "clean": 4
  },
  "attachment_counts": {
   "malicious": 0,
   "suspicious": 0,
-  "clean": 1
+  "clean": 4
  },
  "source": {
-  "text": "Real phishing email from the phishing_pot corpus (sample-13926.eml)",
-  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-13926.eml"
+  "text": "Real phishing email from the phishing_pot corpus (sample-11020.eml)",
+  "link": "https://github.com/rf-peixoto/phishing_pot/blob/main/email/sample-11020.eml"
  }
 }
