@@ -109,7 +109,7 @@ def malwarebazaar(sha256):
 
 
 def _registered(domain):
-    """Registration date of a domain from the public RDAP registry, or None. Some endings, such as .tn, have no RDAP."""
+    """Registration date of a domain from the public RDAP registry, or None. Some country endings have no RDAP."""
     if not re.fullmatch(r"[a-z0-9.-]+\.[a-z0-9-]+", domain):
         return None
     try:

@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 import tldextract
 from bs4 import BeautifulSoup
 
-from .textutil import defang, has_disguise, skeleton
+from .textutil import defang, has_disguise, phrases, skeleton
 
 BRANDS = json.loads((Path(__file__).parent / "data" / "brands.json").read_text())
 # Uses the public suffix list shipped with the package, so no network call is made.
@@ -24,7 +24,7 @@ FREE_HOSTS = ("web.core.windows.net", "cloudfunctions.net", "workers.dev", "page
               "firebaseapp.com", "web.app", "netlify.app", "vercel.app", "github.io", "herokuapp.com", "bubbleapps.io", "weebly.com",
               "wixsite.com", "glitch.me", "blogspot.com", "ipfs.io", "duckdns.org", "ddns.net", "translate.goog")
 LURE_WORDS = re.compile(r"(?<![a-z])(login|log-in|signin|sign-in|verif\w*|secure|account|update|confirm\w*|password|wallet|"
-                        r"unlock|billing|invoice|payment|credito?|prestamos?|banca|bank|cliente|webscr|recover\w*)(?![a-z])")
+                        r"unlock|billing|invoice|payment|bank|webscr|recover\w*|" + "|".join(phrases("url")) + r")(?![a-z])")
 _URL = re.compile(r"https?://[^\s<>\"'\]\[(){}|\\^`]+", re.I)
 
 
@@ -95,13 +95,11 @@ def brand_in(text):
     for brand in BRANDS:
         if brand in words or (len(brand) >= 7 and brand in joined):
             return brand
-    return next((v for k, v in _ARABIC.items() if k in text), None)
+    return next((v for k, v in _ALIASES.items() if k in text), None)
 
 
-# Names written in Arabic, after skeleton() has removed the hamzas.
-_ARABIC = {skeleton(k): v for k, v in {"البريد التونسي": "laposte", "أوريدو": "ooredoo", "اتصالات تونس": "tunisietelecom",
-                                       "التجاري بنك": "attijari", "بنك الأمان": "amenbank", "بنك الزيتونة": "banquezitouna",
-                                       "أمازون": "amazon", "نتفليكس": "netflix", "باي بال": "paypal"}.items()}
+# Brand names written in other scripts.
+_ALIASES = {skeleton(k): v for k, v in json.loads((Path(__file__).parent / "data" / "brand_aliases.json").read_text("utf-8")).items()}
 
 
 def owns(brand, host):

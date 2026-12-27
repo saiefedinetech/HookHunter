@@ -1,6 +1,10 @@
 """Text normalisation: reveals words hidden with look-alike or invisible characters."""
+import json
 import re
 import unicodedata
+from pathlib import Path
+
+_PHRASES = json.loads((Path(__file__).parent / "data" / "phrases.json").read_text("utf-8"))
 
 # Cyrillic and Greek letters often used in place of Latin ones.
 _CONFUSABLES = str.maketrans({
@@ -21,6 +25,11 @@ def skeleton(text):
     text = unicodedata.normalize("NFKD", text).lower()
     text = "".join(c for c in text if not unicodedata.combining(c))
     return text.translate(_CONFUSABLES)
+
+
+def phrases(name):
+    """Expressions for one kind of lure in every language of data/phrases.json, ready to match skeleton() text."""
+    return [skeleton(p) for group in _PHRASES[name].values() for p in group]
 
 
 def clean(text):

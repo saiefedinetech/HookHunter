@@ -6,44 +6,36 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 from . import __version__, intel, parser, urls
-from .textutil import clean, defang, has_disguise, skeleton
+from .textutil import clean, defang, has_disguise, phrases, skeleton
 
 PHISHING, SUSPICIOUS = 0.70, 0.40
 
-_URGENCY = re.compile(
+
+def _pattern(name, english):
+    """English expression plus the phrases for other languages kept in data/phrases.json."""
+    return re.compile("|".join([english, *phrases(name)]), re.S)
+
+
+_URGENCY = _pattern("urgency",
     r"\burgent|immediate(ly)? action|action required|within \d+ (hours|days)|\d+ hours?\b.{0,40}(cancel|suspend|clos|delet)|"
     r"\b(account|id|access|membership|subscription|storage|cloud|photos)\b.{0,60}\b(suspend\w*|locked|limited|restricted|expir\w+|clos(e|ed|ure)|terminat\w*|cancel\w*)\b|"
     r"\b(payment|renewal|billing)\b.{0,40}\b(fail|declin|unsuccessful|issue|problem)|unusual (activity|sign)|unauthori[sz]ed (access|transaction|login|sign|charge|payment)|"
     r"\b(blocked|locked|suspended|limited|disabled|deactivated) (your|access to your)\b|"
-    r"(lose|loss of) access|final (notice|warning)|dernier rappel|laatste (oproep|kans|herinnering)|letzte (chance|erinnerung|mahnung)|ultimo aviso|"
-    r"atraso.{0,30}pagamento|will be (deleted|blocked|removed)|compte.{0,40}(suspendu|bloque|limite|desactive)|derniere? (chance|rappel|avis)|"
-    r"paiement.{0,30}(refuse|echoue)|sous \d+ ?h|konto.{0,40}(gesperrt|eingeschrankt)|cuenta.{0,40}(bloquead|suspendid)|"
-    r"conta.{0,40}(bloquead|suspens)|pontos.{0,40}(expir|venc)|"
-    r"votre (carte|colis|dossier|abonnement).{0,60}(suspendu|bloque|expire|en attente|desactive|refuse)|frais de (livraison|douane|port)|impaye|"
-    r"mise a jour obligatoire|action requise|" + skeleton(
-        r"(حسابك|بطاقتك|محفظتك|اشتراكك).{0,60}(تعليق|معلق|إيقاف|موقوف|حظر|محظور|تجميد|مجمد|انتهت|ستنتهي|إغلاق|غلق)|"
-        r"(تعليق|إيقاف|حظر|تجميد|إغلاق|غلق).{0,30}(حسابك|بطاقتك|محفظتك|اشتراكك)|خلال \d+ ساع|إجراء فوري|إشعار نهائي|آخر إنذار|"
-        r"فشل.{0,30}الدفع|رسوم (التوصيل|الجمارك)"), re.S)
-_CREDENTIAL = re.compile(
+    r"(lose|loss of) access|final (notice|warning)|will be (deleted|blocked|removed)")
+_CREDENTIAL = _pattern("credential",
     r"\b(verify|confirm|update|validate|review)\b.{0,40}\b(account|identity|password|payment|billing|information|details|card)|"
-    r"\b(enter|provide)\b.{0,30}\b(password|pin|card)\b|seed phrase|recovery phrase|(verifi|confirm|mettez a jour).{0,40}(compte|identite|paiement|coordonnees)|"
-    r"(bestatigen|aktualisieren).{0,40}(konto|daten|zahlung)|(verifique|confirme|actualice|atualize).{0,40}(cuenta|conta|datos|dados|pago)|"
-    r"(saisir|saisissez|entrez|communiquez|renseignez).{0,40}(mot de passe|code|carte|identifiants?)|" + skeleton(
-        r"(تأكيد|أكد|تحديث|حدث|تحقق من|أدخل|إدخال).{0,40}(حسابك|معلوماتك|بياناتك|هويتك|كلمة السر|كلمة المرور|الرقم السري|بطاقتك)"), re.S)
-_REWARD = re.compile(
+    r"\b(enter|provide)\b.{0,30}\b(password|pin|card)\b|seed phrase|recovery phrase")
+_REWARD = _pattern("reward",
     r"you('ve| have)? (won|been selected)|claim (your|up to)|free (spins|gift)|gift card|tax refund|refund is ready|lottery|"
-    r"inheritance|beneficiary|donat(e|ion).{0,40}(million|\$|€)|\d+% (bonus|boost)|vous avez gagne|heritage|erbe\b|erbenberechtig|gewonnen|"
-    r"exklusives? .{0,30}(set|geschenk)|premio|(your|pending|free) (reward|gift|prize|payout)\b|votre cadeau|gewinne (jetzt|ein)|gratis (spins|cadeau)|"
-    r"lost funds|next of kin|atm card|million (us )?(dollars|usd|euros?)|abandoned (package|consignment)|unclaimed|\bvous avez ete (selectionne|tire)|recevoir votre (cadeau|remboursement)|"
-    r"mabrouk.{0,60}(rba7|rbe7|cadeau|kado)|" + skeleton(r"مبروك.{0,60}(ربحت|فزت|جائزة|هدية)|(ربحت|فزت) |استلم.{0,20}(جائزتك|هديتك)|هدية مجانية"), re.S)
-_RENEWAL = re.compile(r"\b(subscription|membership|plan|antivirus|protection)\b.{0,80}\b(renew(s|ed|al)?|charged|debited|payment notice)\b|"
-                      r"\babonnement\b.{0,80}\b(renouvel\w*|active|confirme|preleve\w*|debite\w*)\b", re.S)
+    r"inheritance|beneficiary|donat(e|ion).{0,40}(million|\$|€)|\d+% (bonus|boost)|(your|pending|free) (reward|gift|prize|payout)\b|"
+    r"lost funds|next of kin|atm card|million (us )?(dollars|usd|euros?)|abandoned (package|consignment)|unclaimed")
+_RENEWAL = _pattern("renewal", r"\b(subscription|membership|plan|antivirus|protection)\b.{0,80}\b(renew(s|ed|al)?|charged|debited|payment notice)\b")
+_GAMBLING = _pattern("gambling", r"\b(casinos?|free ?spins?|\d+ (free |bonus )?spins|jackpot|slots?|roulette|welcome (bonus|match)|"
+                                 r"deposit bonus|\d+ ?% (\w+ )?(bonus|boost|match)|no deposit|crypto (bonus|airdrop)|airdrop)\b")
 # Brands that are ordinary words or that every newsletter footer mentions are not looked for in the text.
 _NOT_IN_TEXT = {"orange", "apple", "chase", "ups", "steam", "outlook", "ledger", "norton", "blockchain", "antai", "impots", "google", "gmail",
                 "facebook", "instagram", "whatsapp", "linkedin", "telegram", "spotify", "adobe", "ebay", "microsoft", "mastercard", "topnet",
-                "americanexpress", "fedex", "docusign", "santander", "revolut", "kraken"}
-_GAMBLING = re.compile(r"\b(casinos?|free ?spins?|\d+ (free |bonus )?spins|jackpot|slots?|roulette|welcome (bonus|match)|freispiele|"
-                       r"deposit bonus|\d+ ?% (\w+ )?(bonus|boost|match)|no deposit|crypto (bonus|airdrop)|airdrop)\b")
+                "americanexpress", "fedex", "docusign", "santander", "revolut", "kraken", "discord", "tiktok", "alibaba", "airbnb", "shopify", "aliexpress"}
 _INVOICE_LURE = re.compile(r"\b(see|open|find|view|download|check)\b.{0,40}\b(attached|attachment|enclosed|pdf|document|invoice|voicemail|fax)\b", re.S)
 _ADVANCE_FEE = re.compile(r"beloved (friend|one)|fund release|release of (your|the) fund|\b(barrister|philanthropist|charity donor)\b|"
                           r"business proposal|late (husband|client)|bank plc|deceased", re.S)
