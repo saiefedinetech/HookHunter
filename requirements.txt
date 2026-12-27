@@ -5,3 +5,5 @@ beautifulsoup4>=4.12
 tldextract>=5.3
 reportlab>=4.2
 pypdf>=5.0
+Pillow>=11
+zxing-cpp>=2.3
