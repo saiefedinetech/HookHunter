@@ -1,0 +1,40 @@
+{% macro icon(name, cls="") -%}
+<svg class="i {{ cls }}" viewBox="0 0 24 24" aria-hidden="true">
+{%- if name == "home" %}<path class="f" d="M12 3 2.500 11.500H5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-8.500h2.500z"/>
+{%- elif name == "search" %}<circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/>
+{%- elif name == "history" %}<path d="M3.500 12A8.500 8.500 0 1 0 6 6L3.500 8.500M3.500 4v4.500H8M12 7.500V12l3 2"/>
+{%- elif name == "info" %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/>
+{%- elif name == "bars" %}<path class="f" d="M3 14h4v7H3zM10 9h4v12h-4zM17 3h4v18h-4z"/>
+{%- elif name == "alert-shield" %}<path class="f" d="M12 1.500 21 4.500v7c0 5.500-3.700 9-9 11-5.300-2-9-5.500-9-11v-7z"/><path class="cut" d="M12 7v6M12 16.500v.1"/>
+{%- elif name == "ok-shield" %}<path class="f" d="M12 1.500 21 4.500v7c0 5.500-3.700 9-9 11-5.300-2-9-5.500-9-11v-7z"/><path class="cut" d="m8 12 3 3 5-6"/>
+{%- elif name == "mail" %}<path class="f" d="M2 5h20l-10 8zM2 7.500V19h20V7.500l-10 8z"/>
+{%- elif name == "link" %}<path d="M10 14a4.500 4.500 0 0 0 6.500 0l3-3A4.600 4.600 0 0 0 13 4.500L11.500 6M14 10a4.500 4.500 0 0 0-6.500 0l-3 3a4.600 4.600 0 0 0 6.500 6.500l1.500-1.500"/>
+{%- elif name == "clip" %}<path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.200 8.200a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/>
+{%- elif name == "print" %}<path d="M5 7.500a9 9 0 0 1 14 0M3.500 12a8.500 8.500 0 0 1 17 0v2M7 20c-1-2.500-1-5-1-8a6 6 0 0 1 12 0c0 3 0 5-.700 7.500M10.500 21.500C9 18.500 9 15 9 12a3 3 0 0 1 6 0c0 3.500 0 6-1.300 9.500M12 12v5"/>
+{%- elif name == "copy" %}<path d="M8 7V3h12v14h-4M4 7h12v14H4z"/>
+{%- elif name == "pdf" %}<path class="f" d="M5 1.500h10l5 5v16H5z"/><path class="cut" d="M12.500 9v7m-3-3 3 3 3-3M9 19h7"/>
+{%- elif name == "again" %}<path d="M20 11a8 8 0 0 0-14.500-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.500 4l2-2M20.500 20v-5h-5"/>
+{%- elif name == "check" %}<circle class="f" cx="12" cy="12" r="10"/><path class="cut" d="m7.500 12.500 3 3 6-6.500"/>
+{%- elif name == "warn" %}<path class="f" d="M12 2 23 21.500H1z"/><path class="cut" d="M12 9v6M12 18v.1"/>
+{%- elif name == "cross" %}<path class="bold" d="m5 5 14 14M19 5 5 19"/>
+{%- elif name == "dash" %}<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>
+{%- elif name == "globe" %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>
+{%- elif name == "scan" %}<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>
+{%- elif name == "flag" %}<path d="M5 22V3h14l-3.500 5L19 13H5"/>
+{%- elif name == "bug" %}<path d="M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM8 12h8M3.500 7.500 8 10M20.500 7.500 16 10M3 13.500h5M16 13.500h5M4 20l4.300-3M20 20l-4.300-3"/>
+{%- elif name == "upload" %}<path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/>
+{%- elif name == "code" %}<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>
+{%- elif name == "arrow" %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+{%- elif name == "heart" %}<path class="f" d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/>
+{%- endif %}</svg>
+{%- endmacro %}
+{% macro state(s) -%}{% if s in ("malicious","fail") %}bad{% elif s in ("suspicious","weak") %}warn{% elif s in ("clean","pass") %}good{% else %}mute{% endif %}{%- endmacro %}
+{% macro tone(v) -%}{{ {"Phishing":"bad","Suspicious":"warn","Low risk":"good"}[v] }}{%- endmacro %}
+{% macro mark(s) -%}{% if s == "fail" %}{{ icon("cross","bad") }}{% elif s == "malicious" %}{{ icon("warn","bad") }}{% elif s in ("suspicious","weak") %}{{ icon("warn","warn") }}{% elif s in ("clean","pass") %}{{ icon("check","good") }}{% else %}{{ icon("dash","mute") }}{% endif %}{%- endmacro %}
+{% macro rows_table(rows) -%}
+<div class="scroll"><table class="list"><thead><tr><th>Verdict</th><th>Subject or link</th><th>Confidence</th><th>Date</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><span class="pill {{ tone(r.verdict) }}">{{ r.verdict }}</span></td>
+<td class="wide"><a href="{{ url_for('result', ident=r.id) }}">{{ r.title or (r.email.subject if r.email else r.name) or r.name }}</a>{% if r.source %}<small>{{ r.source.text }}</small>{% elif r.kind == "email" %}<small>{{ r.name }}</small>{% endif %}</td>
+<td>{{ r.confidence }}%</td><td class="nowrap">{{ r.created }}</td></tr>{% endfor %}
+</tbody></table></div>
+{%- endmacro %}

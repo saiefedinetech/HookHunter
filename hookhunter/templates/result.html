@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% from "icons.html" import icon, mark, state, tone %}
+{% set m = r.email %}{% set t = tone(r.verdict) %}
+{% set svc = {"virustotal":"ok-shield","urlscan":"scan","phishtank":"flag","malwarebazaar":"bug"} %}
+{% set say = {"malicious":"Malicious","suspicious":"Suspicious","clean":"No flags"} %}
+{% block title %}{{ r.verdict }} · HookHunter{% endblock %}
+{% block body %}
+<h1 class="page">{{ icon("bars") }}Analysis Result</h1>
+<p class="target">{{ m.subject if m and m.subject else r.name }}</p>
+{% if r.source %}<p class="source">{{ r.source.text }}</p>{% endif %}
+<section class="verdict {{ t }}">
+  {{ icon("ok-shield" if t == "good" else "alert-shield") }}
+  <div><p class="v">Verdict : <b>{{ r.verdict }}</b></p>
+  <p>{% set what = "email" if m else "link" %}{% if t == "bad" %}This {{ what }} shows signs of a phishing attempt.{% elif t == "warn" %}This {{ what }} has some signs of phishing. Treat it with caution.{% else %}No strong signs of phishing were found.{% endif %}</p></div>
+  <div class="conf"><span>Confidence</span><strong>{{ r.confidence }}%</strong></div>
+</section>
+<div class="tabs" role="tablist" aria-label="Analysis details">
+{% for key, label in [("overview","Overview"),("headers","Headers"),("urls","URLs"),("attachments","Attachments"),("intel","Threat Intelligence")] %}
+  <button role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ label }}</button>
+{% endfor %}
+</div>
+
+<div id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+<div class="grid">
+  <section class="card"><h2>{{ icon("mail") }}Email Analysis</h2>
+  {% if m %}<dl class="kv">{% for k in ("spf","dkim","dmarc") %}{% set a = m.auth[k] %}<dt>{{ k|upper }}</dt><dd class="{{ state(a.state) }}">{{ mark(a.state) }}{{ {"bestguesspass":"Best guess","softfail":"Soft fail"}.get(a.result, a.result|capitalize) }}</dd>{% endfor %}</dl>
+  {% else %}<p class="empty">Not an email. Only the link was analyzed.</p>{% endif %}</section>
+  <section class="card"><h2>{{ icon("link") }}URLs Analysis</h2>
+  <dl class="kv"><dt>Found URLs</dt><dd>{{ r.urls|length }}</dd>
+  <dt>{{ mark("malicious") }}Malicious</dt><dd class="{{ 'bad' if r.url_counts.malicious else '' }}">{{ r.url_counts.malicious }}</dd>
+  <dt>{{ mark("suspicious") }}Suspicious</dt><dd class="{{ 'warn' if r.url_counts.suspicious else '' }}">{{ r.url_counts.suspicious }}</dd>
+  <dt>{{ mark("clean") }}No flags</dt><dd>{{ r.url_counts.clean }}</dd></dl></section>
+  <section class="card tall"><h2>{{ icon("alert-shield") }}Threat Intelligence</h2>
+  <ul class="svc">{% for s in r.intel_summary %}<li><span class="disc {{ s.service }}">{{ icon(svc[s.service]) }}</span><div><strong>{{ s.label }}</strong><span class="{{ state(s.status) }}">{{ mark(s.status) }}{{ s.summary }}</span></div></li>{% endfor %}</ul>
+  <div class="acts"><a class="btn ghost" href="{{ url_for('report', ident=r.id) }}">{{ icon("pdf") }}Download Report</a><a class="btn" href="{{ url_for('new') }}">{{ icon("again") }}New Analysis</a></div></section>
+  <section class="card"><h2>{{ icon("clip") }}Attachments</h2>
+  <dl class="kv"><dt>Files</dt><dd>{{ r.attachments|length }}</dd>
+  {% set flagged = r.attachment_counts.malicious + r.attachment_counts.suspicious %}<dt>{{ mark("malicious" if r.attachment_counts.malicious else "suspicious" if flagged else "clean") }}Flagged</dt><dd>{{ flagged }}</dd></dl></section>
+  <section class="card"><h2>{{ icon("print") }}Hash Information</h2>
+  {% for k in (("sha256","md5") if m else ("sha256",)) %}<p class="hash"><b>{{ k|upper }}</b><code title="{{ r.hashes[k] }}">{{ r.hashes[k] }}</code><button class="copy" data-copy="{{ r.hashes[k] }}" aria-label="Copy {{ k|upper }}">{{ icon("copy") }}</button></p>{% endfor %}
+  <small>{{ "Hash of the .eml file" if m else "Hash of the link text" }}</small></section>
+</div>
+<section class="final {{ t }}">{{ icon("check" if t == "good" else "warn") }}<div><h2>Final Verdict: <b>{{ r.verdict }}</b></h2>
+<p>{% if t == "bad" %}This {{ what }} is considered a phishing attempt. Do not open its links or files.{% elif t == "warn" %}Check with the sender through another channel before you act on it.{% else %}No strong sign was found, which does not prove that it is safe.{% endif %}</p></div></section>
+<section class="panel"><h2>Why this verdict</h2>
+{% if r.findings %}<ul class="why">{% for f in r.findings %}<li><meter min="0" max="1" value="{{ f.weight }}">{{ f.weight }}</meter><span class="cat">{{ f.category }}</span><span>{{ f.message }}</span></li>{% endfor %}</ul>{% else %}<p class="empty">No warning signs were found.</p>{% endif %}</section>
+</div>
+
+<div id="p-headers" role="tabpanel" aria-labelledby="t-headers" hidden><section class="panel"><h2>Headers</h2>
+{% if m %}<div class="scroll"><table class="info"><tbody>
+{% for k, v in [("Subject",m.subject),("From",m["from"]),("To",m.to),("Reply-To",m.reply_to|join(", ")),("Return-Path",m.return_path),("Date",m.date),("Message-ID",m.message_id),("Sending IP",m.sender_ip)] if v %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+{% for k in ("spf","dkim","dmarc") %}{% set a = m.auth[k] %}<tr><th>{{ k|upper }}</th><td><b class="{{ state(a.state) }}">{{ a.result }}</b> {{ a.detail }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if m.received %}<h3>Delivery path, newest first</h3><ol class="path">{% for h in m.received %}<li>{{ h }}</li>{% endfor %}</ol>{% endif %}
+{% else %}<p class="empty">A link has no email headers.</p>{% endif %}</section></div>
+
+<div id="p-urls" role="tabpanel" aria-labelledby="t-urls" hidden><section class="panel"><h2>URLs ({{ r.urls|length }})</h2>
+{% if r.urls %}<p class="empty">Addresses are defanged, so they cannot be opened by mistake.</p>
+{% for u in r.urls %}<article class="item"><p><span class="pill {{ state(u.status) }}">{{ say[u.status] }}</span><code>{{ u.defanged }}</code></p>
+{% if u.text %}<p class="lt">Link text: {{ u.text }}</p>{% endif %}
+{% if u.findings %}<ul>{% for f in u.findings %}<li>{{ f.message }}</li>{% endfor %}</ul>{% endif %}</article>{% endfor %}
+{% else %}<p class="empty">No links were found.</p>{% endif %}</section></div>
+
+<div id="p-attachments" role="tabpanel" aria-labelledby="t-attachments" hidden><section class="panel"><h2>Attachments ({{ r.attachments|length }})</h2>
+{% for a in r.attachments %}<article class="item"><p><span class="pill {{ state(a.status) }}">{{ say[a.status] }}</span><strong>{{ a.name }}</strong></p>
+<div class="scroll"><table class="info"><tbody><tr><th>Type</th><td>{{ a.type }}, {{ "{:,}".format(a.size) }} bytes</td></tr><tr><th>MD5</th><td>{{ a.md5 }}</td></tr><tr><th>SHA1</th><td>{{ a.sha1 }}</td></tr><tr><th>SHA256</th><td>{{ a.sha256 }}</td></tr></tbody></table></div>
+{% if a.findings %}<ul>{% for f in a.findings %}<li>{{ f.message }}</li>{% endfor %}</ul>{% endif %}</article>
+{% else %}<p class="empty">No attachments.</p>{% endfor %}</section></div>
+
+<div id="p-intel" role="tabpanel" aria-labelledby="t-intel" hidden><section class="panel"><h2>Threat Intelligence</h2>
+{% if r.intel %}<div class="scroll"><table class="list"><thead><tr><th>Service</th><th>Result</th><th>Checked</th><th></th></tr></thead><tbody>
+{% for i in r.intel %}<tr><td>{{ i.label }}</td><td><span class="pill {{ state(i.status) }}">{{ i.summary }}</span></td><td class="wide"><code>{{ i.target|replace("http","hxxp")|replace(".","[.]") if i.target|length != 64 else i.target }}</code></td>
+<td>{% if i.link.startswith("https://") %}<a href="{{ i.link }}" rel="noopener noreferrer" target="_blank">Open</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<table class="list"><tbody>{% for s in r.intel_summary %}<tr><td>{{ s.label }}</td><td>{{ s.summary }}</td></tr>{% endfor %}</tbody></table>{% endif %}</section></div>
+<div class="tail"><a href="{{ url_for('export', ident=r.id) }}">{{ icon("code") }}View as JSON</a>
+{% if mine %}<form method="post" action="{{ url_for('delete', ident=r.id) }}"><button class="plain">Delete this analysis</button></form>{% endif %}</div>
+{% endblock %}

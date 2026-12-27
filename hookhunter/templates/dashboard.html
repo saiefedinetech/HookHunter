@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% from "icons.html" import icon, rows_table %}
+{% block title %}HookHunter: Phishing Analysis Platform{% endblock %}
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>Hook<b>Hunter</b></h1>
+    <p class="sub">Phishing Analysis Platform</p>
+    <p class="tag">Analyze. Detect. <b>Stay Safe.</b></p>
+    <a class="btn" href="{{ url_for('new') }}">{{ icon("search") }}New Analysis</a>
+  </div>
+  <img src="{{ url_for('static', filename='hero.webp') }}" alt="" width="466" height="274">
+</section>
+<section class="panel">
+  <h2 class="bar">What it does</h2>
+  <ul class="does">
+    <li>{{ icon("mail") }}Parse .eml files and extract headers (SPF, DKIM, DMARC)</li>
+    <li>{{ icon("link") }}Extract URLs and analyze attachments</li>
+    <li>{{ icon("print") }}Generate hashes (MD5, SHA1, SHA256)</li>
+    <li>{{ icon("globe") }}Check with VirusTotal and URL scanners</li>
+    <li>{{ icon("pdf") }}Get a final verdict and a PDF report</li>
+  </ul>
+</section>
+{% if total %}
+<section class="stats">
+  <div class="card"><span>Analyses</span><strong>{{ total }}</strong></div>
+  <div class="card"><span>Phishing</span><strong class="bad">{{ counts["Phishing"] }}</strong></div>
+  <div class="card"><span>Suspicious</span><strong class="warn">{{ counts["Suspicious"] }}</strong></div>
+  <div class="card"><span>Low risk</span><strong class="good">{{ counts["Low risk"] }}</strong></div>
+</section>
+<section class="panel"><h2>Your latest analyses</h2>{{ rows_table(rows) }}</section>
+{% endif %}
+{% if samples %}<section class="panel"><div class="split"><h2>Real phishing samples</h2><a href="{{ url_for('history') }}#samples">See all {{ icon("arrow") }}</a></div>{{ rows_table(samples) }}</section>{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "icons.html" import icon, rows_table %}
+{% block title %}History · HookHunter{% endblock %}
+{% block body %}
+<h1 class="page">{{ icon("history") }}History</h1>
+<section class="panel"><h2>Your analyses</h2>
+{% if rows %}{{ rows_table(rows) }}{% else %}<p class="empty">Nothing here yet. <a href="{{ url_for('new') }}">Run your first analysis</a>.</p>{% endif %}</section>
+{% if samples %}<section class="panel" id="samples"><h2>Real phishing samples ({{ samples|length }})</h2>{{ rows_table(samples) }}</section>{% endif %}
+{% endblock %}

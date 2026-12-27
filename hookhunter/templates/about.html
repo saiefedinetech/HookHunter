@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "icons.html" import icon %}
+{% block title %}About · HookHunter{% endblock %}
+{% block body %}
+<h1 class="page">{{ icon("info") }}About</h1>
+<section class="panel prose"><h2>The project</h2>
+<p>HookHunter helps analysts decide quickly whether an email or a link is phishing. It checks authentication, links and attachments, compares them with threat intelligence, and explains its verdict in a PDF report.</p>
+{% if author %}<p>Created by {{ author }}.{% if linkedin_url %} <a href="{{ linkedin_url }}" rel="noopener">LinkedIn profile</a>{% endif %}</p>{% endif %}</section>
+<section class="panel prose"><h2>How the verdict works</h2>
+<p>Each warning sign has a weight between 0 and 1. The weights are combined so that independent signs reinforce each other. A score of 70% or more is Phishing, 40% or more is Suspicious, and anything lower is Low risk. Every analysis lists the signs and weights behind it.</p>
+<p>The confidence is a rule-based score, not a measured probability. Low risk means that no strong sign was found. It does not prove that a message is safe.</p>
+<p>Passing SPF, DKIM and DMARC only shows which domain sent the message. Many phishing emails pass all three, so a pass never lowers the score.</p></section>
+<section class="panel"><h2>Threat intelligence</h2><table class="list"><tbody>
+{% for name, ready in services %}<tr><td>{{ name }}</td><td><span class="pill {{ 'good' if ready else 'mute' }}">{{ "Enabled" if ready else "API key needed" }}</span></td></tr>{% endfor %}
+</tbody></table></section>
+<section class="panel prose"><h2>Open source</h2><p>HookHunter {{ version }} is built with Python and Flask and released under the MIT licence.{% if github_url %} <a href="{{ github_url }}" rel="noopener">View the code on GitHub</a>.{% endif %}</p></section>
+{% endblock %}

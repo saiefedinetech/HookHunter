@@ -1,0 +1,26 @@
+{% from "icons.html" import icon %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}HookHunter{% endblock %}</title>
+<meta name="description" content="Open source phishing analysis for .eml files and suspicious links.">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="side">
+  <a class="brand" href="{{ url_for('dashboard') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="62" height="72"><span>Hook<b>Hunter</b></span></a>
+  <nav aria-label="Main">
+  {% for key, label, ic in [("dashboard","Dashboard","home"),("new","New Analysis","search"),("history","History","history"),("about","About","info")] %}
+    <a href="{{ url_for(key) }}"{% if page == key %} class="on" aria-current="page"{% endif %}>{{ icon(ic) }}<span>{{ label }}</span></a>
+  {% endfor %}
+  </nav>
+  <a class="oss" href="{{ github_url or url_for('about') }}"{% if github_url %} rel="noopener"{% endif %}>Powered by<br>Open Source {{ icon("heart","bad") }}</a>
+</aside>
+<main id="main">
+{% for message in get_flashed_messages() %}<p class="flash" role="alert">{{ message }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+</body></html>

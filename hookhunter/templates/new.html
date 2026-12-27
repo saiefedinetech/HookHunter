@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "icons.html" import icon %}
+{% block title %}New analysis · HookHunter{% endblock %}
+{% block body %}
+<h1 class="page">{{ icon("search") }}New Analysis</h1>
+<div class="two">
+<form class="panel" method="post" enctype="multipart/form-data" data-busy>
+  <h2>Analyze an email</h2>
+  <input type="hidden" name="mode" value="email">
+  <label class="drop" id="drop">{{ icon("upload") }}<strong id="picked">Choose an .eml file or drop it here</strong><small>Up to {{ max_mb }} MB</small>
+    <input type="file" name="file" accept=".eml,message/rfc822" required></label>
+  <label class="tick"><input type="checkbox" name="online" value="1" checked><span>Check links and file hashes with threat intelligence services</span></label>
+  <button class="btn">{{ icon("scan") }}<span>Analyze email</span></button>
+</form>
+<form class="panel" method="post" data-busy>
+  <h2>Analyze a link</h2>
+  <input type="hidden" name="mode" value="url">
+  <label class="field">Suspicious link<input type="text" name="url" value="{{ url or '' }}" placeholder="https://" maxlength="4000" required autocomplete="off" spellcheck="false"></label>
+  <label class="tick"><input type="checkbox" name="online" value="1" checked><span>Check the link with threat intelligence services</span></label>
+  <button class="btn">{{ icon("scan") }}<span>Analyze link</span></button>
+</form>
+</div>
+<section class="panel note"><h2>Before you upload</h2>
+<p>HookHunter never opens the links and never runs the attachments. With the box ticked, the links and file hashes are sent to VirusTotal, URLScan.io, PhishTank and MalwareBazaar. Untick it if a link contains private information. The email itself is not stored, only the analysis, which anyone with its address can open.</p></section>
+{% endblock %}
