@@ -4,6 +4,8 @@ Open source phishing analysis platform, built with Python and Flask.
 
 HookHunter helps analysts decide quickly whether an email or a link is phishing. It reads the message, checks its authentication, links and attachments, compares them with threat intelligence, and explains its verdict in a report ready to share.
 
+**Live app:** https://hookhunter.onrender.com (free hosting, so the first visit can take about a minute)
+
 Created by **Saiefedine Nefzi**: [LinkedIn](https://www.linkedin.com/in/saiefedine-nefzi-4678a1413/) · [GitHub](https://github.com/saiefedinetech)
 
 ![HookHunter](docs/banner.png)
