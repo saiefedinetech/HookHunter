@@ -70,7 +70,9 @@
 {% if r.intel %}<div class="scroll"><table class="list"><thead><tr><th>Service</th><th>Result</th><th>Checked</th><th></th></tr></thead><tbody>
 {% for i in r.intel %}<tr><td>{{ i.label }}</td><td><span class="pill {{ state(i.status) }}">{{ i.summary }}</span></td><td class="wide"><code>{{ i.target|replace("http","hxxp")|replace(".","[.]") if i.target|length != 64 else i.target }}</code></td>
 <td>{% if i.link.startswith("https://") %}<a href="{{ i.link }}" rel="noopener noreferrer" target="_blank">Open</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
-{% else %}<table class="list"><tbody>{% for s in r.intel_summary %}<tr><td>{{ s.label }}</td><td>{{ s.summary }}</td></tr>{% endfor %}</tbody></table>{% endif %}</section></div>
+{% else %}<table class="list"><tbody>{% for s in r.intel_summary %}<tr><td>{{ s.label }}</td><td>{{ s.summary }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if r.domains %}<h3>Domain age</h3><div class="scroll"><table class="list"><thead><tr><th>Domain</th><th>Registered</th><th>Age at the time</th></tr></thead><tbody>
+{% for d in r.domains %}<tr><td class="wide">{{ d.domain|replace(".","[.]") }}</td><td class="nowrap">{{ d.registered }}</td><td class="{{ 'bad' if d.age_days < 31 else 'warn' if d.age_days < 90 else '' }}">{{ "{:,}".format(d.age_days) }} days</td></tr>{% endfor %}</tbody></table></div>{% endif %}</section></div>
 <div class="tail"><a href="{{ url_for('export', ident=r.id) }}">{{ icon("code") }}View as JSON</a>
 {% if mine %}<form method="post" action="{{ url_for('delete', ident=r.id) }}"><button class="plain">Delete this analysis</button></form>{% endif %}</div>
 {% endblock %}
