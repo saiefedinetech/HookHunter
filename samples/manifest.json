@@ -41,8 +41,8 @@
  },
  {
   "type": "email",
-  "file": "sample-13926.eml",
-  "sha256": "d4651e3eb62b4b8c3fd6c7e6fafca9d7f9ce17a312de3828fb44506c80da34f8",
+  "file": "sample-11020.eml",
+  "sha256": "54133c4cb3a04cb4186f6b2965fbbd83418a1daed0322a42ac4d1069e73e27a2",
   "slug": "coinbase-phone-change"
  },
  {
@@ -59,9 +59,9 @@
  },
  {
   "type": "email",
-  "file": "sample-14182.eml",
-  "sha256": "13202411138ba222a61f285397d31c25cfcaad389555f899d934b9aef4d41f83",
-  "slug": "prime-abonnement-fr"
+  "file": "sample-3380.eml",
+  "sha256": "d0c37da4930aca9a652bc8b9d760e375a319493e6494f5d769557870e6845c14",
+  "slug": "crypto-wallet-alert"
  },
  {
   "type": "email",
