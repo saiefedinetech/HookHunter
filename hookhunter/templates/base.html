@@ -17,7 +17,7 @@
     <a href="{{ url_for(key) }}"{% if page == key %} class="on" aria-current="page"{% endif %}>{{ icon(ic) }}<span>{{ label }}</span></a>
   {% endfor %}
   </nav>
-  <a class="oss" href="{{ github_url or url_for('about') }}"{% if github_url %} rel="noopener"{% endif %}>Powered by<br>Open Source {{ icon("heart","bad") }}</a>
+  <a class="oss" href="{{ github_url or url_for('about') }}"{% if github_url %} rel="noopener"{% endif %}>Powered by<br>SDN {{ icon("heart","bad") }}</a>
 </aside>
 <main id="main">
 {% for message in get_flashed_messages() %}<p class="flash" role="alert">{{ message }}</p>{% endfor %}
