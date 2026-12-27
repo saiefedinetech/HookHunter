@@ -2,8 +2,9 @@
  "id": "93cc949609fd06398655547abe1057d7",
  "kind": "email",
  "name": "sample-13926.eml",
- "version": "1.0.0",
- "created": "2026-12-27 13:10 UTC",
+ "version": "1.1.0",
+ "created": "2026-12-27 14:18 UTC",
+ "domains": [],
  "email": {
   "from_name": "Сoіnbasе Customer Assistance",
   "from_address": "bm@alnakhbalawali.ly",

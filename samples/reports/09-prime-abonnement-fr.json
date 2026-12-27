@@ -2,8 +2,9 @@
  "id": "a6ccfc7b0c73650635cefdd343e67ea3",
  "kind": "email",
  "name": "sample-14182.eml",
- "version": "1.0.0",
- "created": "2026-12-27 13:10 UTC",
+ "version": "1.1.0",
+ "created": "2026-12-27 14:18 UTC",
+ "domains": [],
  "email": {
   "from_name": "Prime Family - Service Client",
   "from_address": "metabase@courtroomconnect.com",
@@ -62,11 +63,21 @@
   "sha1": "573dce3202f4a6d15ca8ec18f557de07114a9935",
   "sha256": "13202411138ba222a61f285397d31c25cfcaad389555f899d934b9aef4d41f83"
  },
- "score": 0.3585,
- "heuristic_score": 0.3585,
- "verdict": "Low risk",
+ "score": 0.6407,
+ "heuristic_score": 0.6407,
+ "verdict": "Suspicious",
  "confidence": 64.1,
  "findings": [
+  {
+   "weight": 0.3,
+   "category": "Content",
+   "message": "Text speaks for “amazon” but the sender is courtroomconnect.com"
+  },
+  {
+   "weight": 0.2,
+   "category": "Content",
+   "message": "Mentions a subscription renewal or charge: “abonnement ! abonnement active”"
+  },
   {
    "weight": 0.12,
    "category": "URL",

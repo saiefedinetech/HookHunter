@@ -2,8 +2,9 @@
  "id": "611cc551fc2353e144b63c80d35fa83e",
  "kind": "email",
  "name": "sample-3780.eml",
- "version": "1.0.0",
- "created": "2026-12-27 13:10 UTC",
+ "version": "1.1.0",
+ "created": "2026-12-27 14:18 UTC",
+ "domains": [],
  "email": {
   "from_name": "Prime US e-Center",
   "from_address": "donot_reply-edeliverymessg_infodailymailbox1090701@picofun.com",

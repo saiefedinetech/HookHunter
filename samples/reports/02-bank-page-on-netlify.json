@@ -2,8 +2,9 @@
  "id": "bf8b696c87d33c135ab6fbaa61a7b512",
  "kind": "url",
  "name": "hxxps://ipko[.]netlify[.]app/",
- "version": "1.0.0",
- "created": "2026-12-27 13:10 UTC",
+ "version": "1.1.0",
+ "created": "2026-12-27 14:18 UTC",
+ "domains": [],
  "email": null,
  "urls": [
   {
@@ -12,12 +13,12 @@
    "host": "ipko.netlify.app",
    "domain": "netlify.app",
    "text": "",
-   "score": 0.2,
+   "score": 0.35,
    "status": "malicious",
    "findings": [
     {
-     "weight": 0.2,
-     "message": "Hosted on a free or shared platform (netlify.app)"
+     "weight": 0.35,
+     "message": "Hosted on a free platform that anyone can use (netlify.app)"
     }
    ],
    "intel": [
@@ -38,10 +39,10 @@
   "sha1": "c7b8fdcb81cb8d8986515ceef885c2f3f9c37281",
   "sha256": "ebf93869e19a30ffe7f0adffc0d1a92f9015f056c3f22796b22202ed0d518b8f"
  },
- "score": 0.96,
- "heuristic_score": 0.2,
+ "score": 0.9675,
+ "heuristic_score": 0.35,
  "verdict": "Phishing",
- "confidence": 96.0,
+ "confidence": 96.8,
  "findings": [
   {
    "weight": 0.95,
@@ -49,9 +50,9 @@
    "message": "PhishTank: Verified phish #9581084 — hxxps://ipko[.]netlify[.]app/"
   },
   {
-   "weight": 0.2,
+   "weight": 0.35,
    "category": "URL",
-   "message": "Hosted on a free or shared platform (netlify.app) — ipko[.]netlify[.]app"
+   "message": "Hosted on a free platform that anyone can use (netlify.app) — ipko[.]netlify[.]app"
   }
  ],
  "intel": [
