@@ -154,6 +154,13 @@ def test_urlscan_without_key_uses_public_tags(monkeypatch):
     assert intel.urlscan("https://a.example/")["status"] == "malicious"
 
 
+def test_one_unverified_report_is_not_enough(monkeypatch):
+    fake_api(monkeypatch, urlscan=Fake({"results": []}), phishtank=Fake({"results": {"in_database": True, "verified": False, "valid": False}}))
+    assert analyze_url("https://www.wikipedia.org/")["verdict"] == "Low risk"
+    bad = analyze_url("https://account-verify.top/login")
+    assert bad["verdict"] == "Suspicious" and any("not yet verified" in f["message"] for f in bad["findings"])
+
+
 def test_failed_lookup_is_never_shown_as_safe(monkeypatch):
     fake_api(monkeypatch, virustotal=Fake({}, 500), urlscan=Fake({}, 429), phishtank=Fake({}, 509), abuse=Fake({"query_status": "unknown_auth_key"}))
     r = analyze_url("https://example.com/")
