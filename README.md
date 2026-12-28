@@ -20,6 +20,10 @@ Upload an `.eml` file or paste a link. HookHunter:
 - recognises pressure and scam wording in 11 languages, and imitations of more than 100 banks, delivery companies and online services worldwide
 - gives a verdict, lists the reasons behind it, and generates a PDF report
 
+[![Live test, click to watch the video](docs/demo.gif)](docs/hookhunter-live-test.mp4)
+
+[Watch the 64-second test video](docs/hookhunter-live-test.mp4) or read the [test report](docs/live-test.md).
+
 ![Analysis result](docs/result.png)
 
 ## Run it locally
