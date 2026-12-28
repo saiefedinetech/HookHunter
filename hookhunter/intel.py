@@ -11,11 +11,13 @@ from . import config
 LABELS = {"virustotal": "VirusTotal", "urlscan": "URLScan.io", "phishtank": "PhishTank", "malwarebazaar": "MalwareBazaar"}
 # How much each status adds to the verdict.
 WEIGHTS = {"malicious": 0.95, "suspicious": 0.45}
+# Anyone can report or tag a link, so an unconfirmed report is not enough for a Suspicious verdict by itself.
+REPORTED = 0.3
 _RANK = ["malicious", "suspicious", "clean", "not_found", "error", "skipped"]
 
 
-def _result(service, target, status, summary, link=""):
-    return {"service": service, "label": LABELS[service], "target": target, "status": status, "summary": summary, "link": link}
+def _result(service, target, status, summary, link="", **extra):
+    return {**extra, "service": service, "label": LABELS[service], "target": target, "status": status, "summary": summary, "link": link}
 
 
 def _get(url, **kw):
@@ -67,7 +69,7 @@ def urlscan(url):
         # The verdict needs an API key. The tags set by the person who submitted the scan are public.
         tags = {str(t).lower() for t in (hits[0].get("task") or {}).get("tags") or []}
         if tags & {"phishing", "malicious", "malware", "scam"}:
-            return _result("urlscan", url, "suspicious", "Suspicious: tagged as phishing or malware", page)
+            return _result("urlscan", url, "suspicious", "Suspicious: tagged as phishing or malware", page, weight=REPORTED)
         return _result("urlscan", url, "error", "Scan found, but its verdict needs an API key", page)
     overall = (response.json().get("verdicts") or {}).get("overall") or {}
     status = "malicious" if overall.get("malicious") else "suspicious" if (overall.get("score") or 0) > 0 else "clean"
@@ -92,7 +94,7 @@ def phishtank(url):
         return _result("phishtank", url, "malicious", f"Verified phish #{result.get('phish_id')}", link)
     if result.get("verified") in yes:
         return _result("phishtank", url, "clean", "Reviewed: not a phish", link)
-    return _result("phishtank", url, "suspicious", "Reported, not yet verified", link)
+    return _result("phishtank", url, "suspicious", "Reported, not yet verified", link, weight=REPORTED)
 
 
 def malwarebazaar(sha256):

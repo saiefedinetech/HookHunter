@@ -167,7 +167,7 @@ def _finish(result, findings, records, results, notes):
                 record.setdefault("intel", []).append(item)
                 if item["status"] == "malicious":
                     record["status"] = "malicious"
-                elif item["status"] == "suspicious" and record["status"] == "clean":
+                elif item["status"] == "suspicious" and record["status"] == "clean" and "weight" not in item:
                     record["status"] = "suspicious"
     heuristic = urls.combine(w for w, _, _ in findings)
     seen = set()
@@ -176,7 +176,7 @@ def _finish(result, findings, records, results, notes):
         if item["status"] in intel.WEIGHTS and (item["service"], item["status"]) not in seen:
             seen.add((item["service"], item["status"]))
             target = item["target"] if len(item["target"]) == 64 else defang(item["target"])
-            findings.append((intel.WEIGHTS[item["status"]], "Threat intelligence", f"{item['label']}: {item['summary']} — {target[:120]}"))
+            findings.append((item.get("weight", intel.WEIGHTS[item["status"]]), "Threat intelligence", f"{item['label']}: {item['summary']} — {target[:120]}"))
     score = urls.combine(w for w, _, _ in findings)
     verdict = "Phishing" if score >= PHISHING else "Suspicious" if score >= SUSPICIOUS else "Low risk"
     if verdict == "Low risk":
