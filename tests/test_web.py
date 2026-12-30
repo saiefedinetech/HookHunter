@@ -1,4 +1,5 @@
 import io
+import time
 
 import pytest
 
@@ -52,6 +53,23 @@ def test_bad_input(client):
 def test_rate_limit(client):
     codes = [client.post("/new", data={"mode": "url", "url": "example.com"}).status_code for _ in range(16)]
     assert codes[0] == 303 and codes[-1] == 429
+
+
+def test_limit_ignores_invented_address(client, monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    web._hits.clear()
+    codes = [client.post("/new", data={"mode": "url", "url": "example.com"},
+                         headers={"X-Forwarded-For": f"9.9.9.{i}", "CF-Connecting-IP": "8.8.8.8"}).status_code for i in range(16)]
+    assert codes[0] == 303 and codes[-1] == 429
+
+
+def test_heavy_html_is_cut(client):
+    head = b"From: a@b.com\r\nTo: c@d.com\r\nSubject: hi\r\nContent-Type: text/html\r\n\r\n"
+    start = time.monotonic()
+    page = client.get(upload(client, head + b"<" * 2_000_000).headers["Location"])
+    assert page.status_code == 200 and "Unusually heavy HTML" in page.get_data(as_text=True)
+    upload(client, head.replace(b"/html", b"/plain") + b"a" * 60_000)  # one long line without spaces
+    assert time.monotonic() - start < 10
 
 
 def test_samples_open(client):

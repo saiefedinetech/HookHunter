@@ -24,6 +24,10 @@ _MAGIC = [(b"MZ", "exe"), (b"%PDF", "pdf"), (b"PK\x03\x04", "zip"), (b"Rar!", "r
 _ZIP_BASED = {"zip", "docx", "xlsx", "pptx", "docm", "xlsm", "pptm", "dotm", "xltm", "xlam", "xlsb", "jar", "apk", "odt", "ods", "appx"}
 
 
+# Real newsletters stay far below this. Millions of tags would keep the server busy for a long time.
+MAX_TAGS = 60_000
+
+
 class NotAnEmail(ValueError):
     """The uploaded file has no email headers."""
 
@@ -148,6 +152,16 @@ def inspect_attachment(name, content_type, data):
     return findings, links
 
 
+def _limit_tags(html):
+    """Cut a page after MAX_TAGS tags. Returns the page and whether something was cut."""
+    if html.count("<") <= MAX_TAGS:
+        return html, False
+    position = -1
+    for _ in range(MAX_TAGS + 1):
+        position = html.index("<", position + 1)
+    return html[:position], True
+
+
 def parse(raw):
     """Turn raw .eml bytes into a plain dictionary."""
     raw = raw.lstrip(b"\xef\xbb\xbf\r\n")
@@ -199,6 +213,7 @@ def parse(raw):
         except ValueError:
             pass
     html, text = "\n".join(html)[:2_000_000], "\n".join(text)[:1_000_000]
+    html, cut = _limit_tags(html)
     plain = text
     if html:
         soup = BeautifulSoup(html, "html.parser")
@@ -225,5 +240,5 @@ def parse(raw):
         "return_path": parseaddr(_header(msg, "Return-Path"))[1].lower(),
         "sender_ip": ip.group(1) if ip else "", "received": [clean(r)[:500] for r in received[:20]],
         "auth": auth, "auth_source": auth_source, "bulk": bool(_header(msg, "List-Unsubscribe") or _header(msg, "List-Id")),
-        "qr_links": qr_links, "html": html, "text": plain, "attachments": attachments, "hashes": hashes(raw), "size": len(raw),
+        "qr_links": qr_links, "html": html, "text": plain, "cut": cut, "attachments": attachments, "hashes": hashes(raw), "size": len(raw),
     }

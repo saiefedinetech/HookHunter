@@ -40,6 +40,17 @@ def allowed(key, limit, window=600):
         return True
 
 
+def visitor():
+    """Address used for rate limits."""
+    # Render sits behind Cloudflare, which always overwrites CF-Connecting-IP.
+    # X-Forwarded-For can be invented by the visitor, so it is only a fallback.
+    if os.environ.get("RENDER"):
+        address = request.headers.get("CF-Connecting-IP") or request.headers.get("X-Forwarded-For", "").split(",")[0]
+        if address.strip():
+            return address.strip()[:64]
+    return request.remote_addr or ""
+
+
 def owner():
     if "owner" not in session:
         session["owner"] = secrets.token_hex(16)
@@ -99,7 +110,7 @@ def dashboard():
 def new():
     if request.method == "GET":
         return render_template("new.html", page="new")
-    client = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+    client = visitor()
     if not allowed("ip:" + client, 15) or not allowed("all", 120):
         flash("Too many analyses in a short time. Wait a few minutes and try again.")
         return render_template("new.html", page="new"), 429

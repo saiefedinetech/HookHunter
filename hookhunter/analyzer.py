@@ -78,6 +78,8 @@ def _email_findings(mail):
     if other and from_domain:
         out.append((0.12 if mail["bulk"] else 0.25, "Sender", f"Replies go to another domain ({other[0]})"))
 
+    if mail["cut"]:
+        out.append((0.3, "Content", "Unusually heavy HTML, a way to hide content. Only the first part was checked"))
     body = skeleton(mail["subject_raw"] + "\n" + mail["text"][:60000])
     body = re.sub(r"[ \t\r\f\v\xa0]+", " ", body)
     lures = 0
@@ -100,9 +102,9 @@ def _email_findings(mail):
         out.append((0.6, "Content", "Message asks for a password directly"))
     if has_disguise(mail["text"][:60000]) and not has_disguise(mail["from_name"]):
         out.append((0.35, "Content", "Text uses hidden or look-alike characters to avoid filters"))
-    without_links = re.sub(r"\S*(://|[/=&%+])\S*", " ", mail["text"][:60000])
-    if any(re.search(r"\d", t) and re.search(r"[a-z]", t) and re.search(r"[A-Z]", t)
-           for t in re.findall(r"(?<!\S)[A-Za-z0-9]{60,}(?!\S)", without_links)):
+    # Word by word: one expression over the whole text takes minutes on a long line without spaces.
+    if any(re.fullmatch(r"[A-Za-z0-9]{60,}", t) and re.search(r"\d", t) and re.search(r"[a-z]", t) and re.search(r"[A-Z]", t)
+           for t in mail["text"][:60000].split()):
         out.append((0.45, "Content", "Contains a long block of random characters, a trick to get past spam filters"))
     if domain.rsplit(".", 1)[-1] in urls.RISKY_TLDS:
         out.append((0.25, "Sender", f"Sender domain ends in .{domain.rsplit('.', 1)[-1]}, which is often abused"))
@@ -246,7 +248,7 @@ def analyze_email(raw, name="message.eml", online=True, results=None):
     findings += age_findings
     result = _base("email", name)
     result["domains"] = ages
-    result.update({"email": {k: v for k, v in mail.items() if k not in ("html", "text", "attachments", "hashes", "subject_raw")},
+    result.update({"email": {k: v for k, v in mail.items() if k not in ("html", "text", "cut", "attachments", "hashes", "subject_raw")},
                    "urls": records, "attachments": files, "hashes": mail["hashes"]})
     result["email"]["from"] = clean(result["email"]["from"])
     result["email"]["from_name"] = clean(result["email"]["from_name"])
