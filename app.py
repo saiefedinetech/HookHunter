@@ -77,6 +77,8 @@ def harden(response):
     response.headers["Content-Security-Policy"] = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; "
                                                    "font-src 'self'; connect-src 'self'; form-action 'self'; "
                                                    "base-uri 'none'; frame-ancestors 'none'")
+    # Browsers ignore this over plain HTTP, so local use is not affected.
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "same-origin"
     if request.endpoint not in ("static", "health"):

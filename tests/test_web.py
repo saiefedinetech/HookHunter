@@ -32,6 +32,7 @@ def test_full_flow_and_escaping(client):
     html = page.get_data(as_text=True)
     assert "<script>alert" not in html and "<img src=x" not in html and 'href="http://evil' not in html
     assert "default-src 'none'" in page.headers["Content-Security-Policy"]
+    assert "max-age=31536000" in page.headers["Strict-Transport-Security"]
     ident = page.request.path.rsplit("/", 1)[1]
     assert client.get(f"/analysis/{ident}/report.pdf").data.startswith(b"%PDF")
     assert client.get(f"/analysis/{ident}.json").json["id"] == ident
